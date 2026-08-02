@@ -1,0 +1,109 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\SIMSProject\\SIMSC#\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{97AF18EE-775A-4681-8E4A-92F597E067D8}|SIMSC#\\SIMSC#.csproj|d:\\simsproject\\simsc#\\simsc#\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{97AF18EE-775A-4681-8E4A-92F597E067D8}|SIMSC#\\SIMSC#.csproj|solutionrelative:simsc#\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97AF18EE-775A-4681-8E4A-92F597E067D8}|SIMSC#\\SIMSC#.csproj|d:\\simsproject\\simsc#\\simsc#\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{97AF18EE-775A-4681-8E4A-92F597E067D8}|SIMSC#\\SIMSC#.csproj|solutionrelative:simsc#\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97AF18EE-775A-4681-8E4A-92F597E067D8}|SIMSC#\\SIMSC#.csproj|d:\\simsproject\\simsc#\\simsc#\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{97AF18EE-775A-4681-8E4A-92F597E067D8}|SIMSC#\\SIMSC#.csproj|solutionrelative:simsc#\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97AF18EE-775A-4681-8E4A-92F597E067D8}|SIMSC#\\SIMSC#.csproj|d:\\simsproject\\simsc#\\simsc#\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{97AF18EE-775A-4681-8E4A-92F597E067D8}|SIMSC#\\SIMSC#.csproj|solutionrelative:simsc#\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{97AF18EE-775A-4681-8E4A-92F597E067D8}|SIMSC#\\SIMSC#.csproj|d:\\simsproject\\simsc#\\simsc#\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{97AF18EE-775A-4681-8E4A-92F597E067D8}|SIMSC#\\SIMSC#.csproj|solutionrelative:simsc#\\views\\shared\\_validationscriptspartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMSC#\\SIMSC#\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "SIMSC#\\Views\\_ViewStart.cshtml",
+              "ToolTip": "D:\\SIMSProject\\SIMSC#\\SIMSC#\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "SIMSC#\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-02T05:10:26.869Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMSC#\\SIMSC#\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "SIMSC#\\Views\\Shared\\Error.cshtml",
+              "ToolTip": "D:\\SIMSProject\\SIMSC#\\SIMSC#\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "SIMSC#\\Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-02T05:10:05.179Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_ValidationScriptsPartial.cshtml",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMSC#\\SIMSC#\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeDocumentMoniker": "SIMSC#\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ToolTip": "D:\\SIMSProject\\SIMSC#\\SIMSC#\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "RelativeToolTip": "SIMSC#\\Views\\Shared\\_ValidationScriptsPartial.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-02T05:10:04.529Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMSC#\\SIMSC#\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "SIMSC#\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\SIMSProject\\SIMSC#\\SIMSC#\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "SIMSC#\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-02T05:09:52.527Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMSC#\\SIMSC#\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "SIMSC#\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\SIMSProject\\SIMSC#\\SIMSC#\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "SIMSC#\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAABEAAAAAAAAAAAAYwCYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-02T05:09:42.017Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
