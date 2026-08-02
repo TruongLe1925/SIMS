@@ -1,0 +1,156 @@
+﻿using Microsoft.EntityFrameworkCore;
+using SIMSC_.Domain.Entities;
+
+namespace SIMSC_.Infrastructure.Data
+{
+    public partial class SimsV2DbContext : DbContext
+    {
+        public SimsV2DbContext()
+        {
+        }
+
+        public SimsV2DbContext(DbContextOptions<SimsV2DbContext> options)
+            : base(options)
+        {
+        }
+
+        public virtual DbSet<Role> Roles => Set<Role>();
+        public virtual DbSet<User> Users => Set<User>();
+        public virtual DbSet<AcademicProgram> AcademicPrograms => Set<AcademicProgram>();
+        public virtual DbSet<Student> Students => Set<Student>();
+        public virtual DbSet<Course> Courses => Set<Course>();
+        public virtual DbSet<StudentCourse> StudentCourses => Set<StudentCourse>();
+        public virtual DbSet<Order> Orders => Set<Order>();
+        public virtual DbSet<OrderDetail> OrderDetails => Set<OrderDetail>();
+        public virtual DbSet<Payment> Payments => Set<Payment>();
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // ===== ROLE CONFIGURATION =====
+            modelBuilder.Entity<Role>(entity =>
+            {
+                entity.HasKey(e => e.RoleId).HasName("PK__ROLES__8AFACE3A2C0E7EFA");
+                entity.HasIndex(e => e.RoleName).IsUnique();
+            });
+
+            // ===== USER CONFIGURATION =====
+            modelBuilder.Entity<User>(entity =>
+            {
+                entity.HasKey(e => e.UserId).HasName("PK__USERS__1788CCAC669DEB61");
+                entity.HasIndex(e => e.Username).IsUnique().HasName("UQ__USERS__536C85E442642966");
+                entity.HasIndex(e => e.Email).IsUnique().HasName("UQ__USERS__A9D105343FDE71D7");
+                entity.Property(e => e.IsActive).HasDefaultValue(true);
+
+                entity.HasOne(d => d.Role)
+                    .WithMany(p => p.Users)
+                    .HasForeignKey(d => d.RoleId)
+                    .IsRequired(false)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK__USERS__RoleID__3C69FB99");
+            });
+
+            // ===== ACADEMIC PROGRAM CONFIGURATION =====
+            modelBuilder.Entity<AcademicProgram>(entity =>
+            {
+                entity.HasKey(e => e.ProgramId).HasName("PK__ACADEMIC__75256038B258AF8C");
+            });
+
+            // ===== STUDENT CONFIGURATION =====
+            modelBuilder.Entity<Student>(entity =>
+            {
+                entity.HasKey(e => e.StudentId).HasName("PK__STUDENTS__32C52A79EF192BB6");
+
+                entity.HasOne(d => d.Program)
+                    .WithMany(p => p.Students)
+                    .HasForeignKey(d => d.ProgramId)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK__STUDENTS__Progra__412EB0B6");
+
+                entity.HasOne(d => d.User)
+                    .WithMany(p => p.Students)
+                    .HasForeignKey(d => d.UserId)
+                    .OnDelete(DeleteBehavior.SetNull)
+                    .HasConstraintName("FK__STUDENTS__UserID__4222D4EF");
+            });
+
+            // ===== COURSE CONFIGURATION =====
+            modelBuilder.Entity<Course>(entity =>
+            {
+                entity.HasKey(e => e.CourseId).HasName("PK__COURSES__C92D7187BC46C22B");
+
+                entity.HasOne(d => d.Program)
+                    .WithMany(p => p.Courses)
+                    .HasForeignKey(d => d.ProgramId)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK__COURSES__Program__44FF419A");
+            });
+
+            // ===== STUDENT COURSE CONFIGURATION =====
+            modelBuilder.Entity<StudentCourse>(entity =>
+            {
+                entity.HasKey(e => e.StudentCourseId).HasName("PK__STUDENT___7E3E2FB2DB7EC89B");
+
+                entity.HasOne(d => d.Student)
+                    .WithMany(p => p.StudentCourses)
+                    .HasForeignKey(d => d.StudentId)
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .HasConstraintName("FK__STUDENT_C__Stude__47DBAE45");
+
+                entity.HasOne(d => d.Course)
+                    .WithMany(p => p.StudentCourses)
+                    .HasForeignKey(d => d.CourseId)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK__STUDENT_C__Cours__48CFD27E");
+            });
+
+            // ===== ORDER CONFIGURATION =====
+            modelBuilder.Entity<Order>(entity =>
+            {
+                entity.HasKey(e => e.OrderId).HasName("PK__ORDERS__C3905BAF782BE662");
+
+                entity.HasOne(d => d.Student)
+                    .WithMany(p => p.Orders)
+                    .HasForeignKey(d => d.StudentId)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK__ORDERS__StudentI__4CA06362");
+            });
+
+            // ===== ORDER DETAIL CONFIGURATION =====
+            modelBuilder.Entity<OrderDetail>(entity =>
+            {
+                entity.HasKey(e => e.OrderDetailId).HasName("PK__ORDER_DE__D3B9D30CF77AA72B");
+
+                entity.HasOne(d => d.Order)
+                    .WithMany(p => p.OrderDetails)
+                    .HasForeignKey(d => d.OrderId)
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .HasConstraintName("FK__ORDER_DET__Order__4F7CD00D");
+
+                entity.HasOne(d => d.Course)
+                    .WithMany(p => p.OrderDetails)
+                    .HasForeignKey(d => d.CourseId)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK__ORDER_DET__Cours__5070F446");
+            });
+
+            // ===== PAYMENT CONFIGURATION =====
+            modelBuilder.Entity<Payment>(entity =>
+            {
+                entity.HasKey(e => e.PaymentId).HasName("PK__PAYMENTS__9B556A587E555859");
+
+                entity.HasOne(d => d.Order)
+                    .WithMany(p => p.Payments)
+                    .HasForeignKey(d => d.OrderId)
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasConstraintName("FK__PAYMENTS__OrderI__5441852A");
+            });
+
+            OnModelCreatingPartial(modelBuilder);
+        }
+
+        partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+    }
+}
+

@@ -1,0 +1,8 @@
+﻿using SIMS_V2.Domain.Entities;
+
+namespace SIMS_V2.Application.Interfaces.Security;
+
+public interface ITokenService
+{
+    string GenerateToken(User user, string roleName);
+}

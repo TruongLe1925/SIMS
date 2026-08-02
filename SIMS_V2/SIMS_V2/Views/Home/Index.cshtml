@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "SIMS Portal";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-2">
+        <h1 class="display-6 fw-bold">SIMS Project Portal</h1>
+        <p class="col-md-10 fs-5">Student Information Management System with account approval, course checkout, payments, and CSV import.</p>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn btn-primary btn-lg" asp-controller="Course" asp-action="Available">Go to Courses</a>
+            <a class="btn btn-outline-secondary btn-lg ms-2" asp-controller="CartAndOrder" asp-action="ViewCart">View Cart</a>
+        }
+        else
+        {
+            <a class="btn btn-primary btn-lg" asp-controller="Auth" asp-action="Login">Login</a>
+            <a class="btn btn-outline-success btn-lg ms-2" asp-controller="Auth" asp-action="Register">Register</a>
+        }
+    </div>
+</div>

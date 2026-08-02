@@ -1,0 +1,12 @@
+﻿{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=TRUONGLE\\LENOVO;Database=SIMS_V2_DB;Trusted_Connection=True;MultipleActiveResultSets=True;TrustServerCertificate=True;"
+  }
+}

@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "CSV Import";
+}
+
+<h3>CSV Course Import</h3>
+<p class="text-muted">CSV format: CourseName,Credits,Price,ProgramID</p>
+
+<form id="csvUploadForm" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <input type="file" class="form-control" name="csvFile" accept=".csv" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Upload / Import</button>
+</form>
+
+<div class="mt-4" id="csvResult" style="display:none;">
+    <h5>Import Result</h5>
+    <ul class="list-group">
+        <li class="list-group-item">Total Rows: <span id="totalRows"></span></li>
+        <li class="list-group-item">Processed Rows: <span id="processedRows"></span></li>
+        <li class="list-group-item">Failed Rows: <span id="failedRows"></span></li>
+    </ul>
+    <div class="mt-3" id="errorContainer"></div>
+</div>
+
+@section Scripts {
+<script>
+(function(){
+    const form = document.getElementById('csvUploadForm');
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+        const response = await fetch('@Url.Action("Upload", "CsvImport")', {
+            method: 'POST',
+            body: formData
+        });
+
+        if (!response.ok) {
+            alert('Upload failed.');
+            return;
+        }
+
+        const data = await response.json();
+        document.getElementById('csvResult').style.display = 'block';
+        document.getElementById('totalRows').innerText = data.totalRows;
+        document.getElementById('processedRows').innerText = data.processedRows;
+        document.getElementById('failedRows').innerText = data.failedRows;
+
+        const errorContainer = document.getElementById('errorContainer');
+        errorContainer.innerHTML = '';
+
+        if (data.errors && data.errors.length > 0) {
+            const ul = document.createElement('ul');
+            ul.className = 'list-group';
+            data.errors.forEach(err => {
+                const li = document.createElement('li');
+                li.className = 'list-group-item list-group-item-danger';
+                li.textContent = err;
+                ul.appendChild(li);
+            });
+            errorContainer.appendChild(ul);
+        }
+    });
+})();
+</script>
+}

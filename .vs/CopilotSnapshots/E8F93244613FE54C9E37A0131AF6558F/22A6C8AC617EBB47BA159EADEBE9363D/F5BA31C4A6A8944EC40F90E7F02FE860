@@ -1,0 +1,235 @@
+﻿using System.Globalization;
+using CsvHelper;
+using SIMSC_.Application.Interfaces;
+using SIMSC_.Domain.Entities;
+
+namespace SIMSC_.Infrastructure.Services
+{
+    public class CsvBatchProcessor : ICsvBatchProcessor
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly ILogger<CsvBatchProcessor> _logger;
+
+        public CsvBatchProcessor(IUnitOfWork unitOfWork, ILogger<CsvBatchProcessor> logger)
+        {
+            _unitOfWork = unitOfWork;
+            _logger = logger;
+        }
+
+        public async Task<CsvImportResult> ProcessStudentCsvAsync(Stream fileStream, int batchSize = 100, CancellationToken ct = default)
+        {
+            var startTime = DateTime.UtcNow;
+            var batchId = $"BATCH-{Guid.NewGuid():N}";
+            var errors = new List<string>();
+            var successCount = 0;
+            var totalRecords = 0;
+
+            try
+            {
+                var programRepo = _unitOfWork.Repository<AcademicProgram>();
+                var studentRepo = _unitOfWork.Repository<Student>();
+
+                var programs = await programRepo.ListAsync(ct: ct);
+                var programDict = programs.ToDictionary(p => p.ProgramName, p => p.ProgramId);
+
+                using (var reader = new StreamReader(fileStream))
+                using (var csv = new CsvReader(reader, CultureInfo.InvariantCulture))
+                {
+                    var records = csv.GetRecordsAsync<StudentCsvRecord>(ct);
+                    var batch = new List<Student>();
+
+                    await foreach (var record in records)
+                    {
+                        totalRecords++;
+
+                        try
+                        {
+                            if (!programDict.TryGetValue(record.ProgramName, out var programId))
+                            {
+                                errors.Add($"Row {totalRecords}: Program '{record.ProgramName}' not found.");
+                                continue;
+                            }
+
+                            var student = new Student
+                            {
+                                FirstName = record.FirstName,
+                                LastName = record.LastName,
+                                DateOfBirth = record.DateOfBirth,
+                                Address = record.Address,
+                                ProgramId = programId
+                            };
+
+                            batch.Add(student);
+
+                            if (batch.Count >= batchSize)
+                            {
+                                await studentRepo.AddRangeAsync(batch, ct);
+                                await _unitOfWork.SaveChangesAsync(ct);
+                                successCount += batch.Count;
+                                batch.Clear();
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            errors.Add($"Row {totalRecords}: {ex.Message}");
+                        }
+                    }
+
+                    if (batch.Count > 0)
+                    {
+                        await studentRepo.AddRangeAsync(batch, ct);
+                        await _unitOfWork.SaveChangesAsync(ct);
+                        successCount += batch.Count;
+                    }
+                }
+
+                var elapsedMs = (DateTime.UtcNow - startTime).TotalMilliseconds;
+                var successRate = totalRecords > 0 ? (successCount / (double)totalRecords) * 100 : 0;
+
+                _logger.LogInformation($"CSV import batch {batchId}: {successCount}/{totalRecords} records processed in {elapsedMs}ms");
+
+                return new CsvImportResult(
+                    TotalRecords: totalRecords,
+                    SuccessCount: successCount,
+                    FailureCount: totalRecords - successCount,
+                    SuccessRate: successRate,
+                    ElapsedMilliseconds: (long)elapsedMs,
+                    BatchId: batchId,
+                    Errors: errors
+                );
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"CSV import failed for batch {batchId}");
+                errors.Insert(0, $"Fatal error: {ex.Message}");
+
+                var elapsedMs = (DateTime.UtcNow - startTime).TotalMilliseconds;
+                return new CsvImportResult(
+                    TotalRecords: totalRecords,
+                    SuccessCount: successCount,
+                    FailureCount: totalRecords - successCount,
+                    SuccessRate: successCount > 0 ? (successCount / (double)totalRecords) * 100 : 0,
+                    ElapsedMilliseconds: (long)elapsedMs,
+                    BatchId: batchId,
+                    Errors: errors
+                );
+            }
+        }
+
+        public async Task<CsvImportResult> ProcessCourseCsvAsync(Stream fileStream, int batchSize = 100, CancellationToken ct = default)
+        {
+            var startTime = DateTime.UtcNow;
+            var batchId = $"BATCH-{Guid.NewGuid():N}";
+            var errors = new List<string>();
+            var successCount = 0;
+            var totalRecords = 0;
+
+            try
+            {
+                var programRepo = _unitOfWork.Repository<AcademicProgram>();
+                var courseRepo = _unitOfWork.Repository<Course>();
+
+                var programs = await programRepo.ListAsync(ct: ct);
+                var programDict = programs.ToDictionary(p => p.ProgramName, p => p.ProgramId);
+
+                using (var reader = new StreamReader(fileStream))
+                using (var csv = new CsvReader(reader, CultureInfo.InvariantCulture))
+                {
+                    var records = csv.GetRecordsAsync<CourseCsvRecord>(ct);
+                    var batch = new List<Course>();
+
+                    await foreach (var record in records)
+                    {
+                        totalRecords++;
+
+                        try
+                        {
+                            if (!programDict.TryGetValue(record.ProgramName, out var programId))
+                            {
+                                errors.Add($"Row {totalRecords}: Program '{record.ProgramName}' not found.");
+                                continue;
+                            }
+
+                            var course = new Course
+                            {
+                                CourseName = record.CourseName,
+                                Credits = record.Credits,
+                                Price = record.Price,
+                                ProgramId = programId
+                            };
+
+                            batch.Add(course);
+
+                            if (batch.Count >= batchSize)
+                            {
+                                await courseRepo.AddRangeAsync(batch, ct);
+                                await _unitOfWork.SaveChangesAsync(ct);
+                                successCount += batch.Count;
+                                batch.Clear();
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            errors.Add($"Row {totalRecords}: {ex.Message}");
+                        }
+                    }
+
+                    if (batch.Count > 0)
+                    {
+                        await courseRepo.AddRangeAsync(batch, ct);
+                        await _unitOfWork.SaveChangesAsync(ct);
+                        successCount += batch.Count;
+                    }
+                }
+
+                var elapsedMs = (DateTime.UtcNow - startTime).TotalMilliseconds;
+                var successRate = totalRecords > 0 ? (successCount / (double)totalRecords) * 100 : 0;
+
+                _logger.LogInformation($"CSV import batch {batchId}: {successCount}/{totalRecords} records processed in {elapsedMs}ms");
+
+                return new CsvImportResult(
+                    TotalRecords: totalRecords,
+                    SuccessCount: successCount,
+                    FailureCount: totalRecords - successCount,
+                    SuccessRate: successRate,
+                    ElapsedMilliseconds: (long)elapsedMs,
+                    BatchId: batchId,
+                    Errors: errors
+                );
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"CSV import failed for batch {batchId}");
+                errors.Insert(0, $"Fatal error: {ex.Message}");
+
+                var elapsedMs = (DateTime.UtcNow - startTime).TotalMilliseconds;
+                return new CsvImportResult(
+                    TotalRecords: totalRecords,
+                    SuccessCount: successCount,
+                    FailureCount: totalRecords - successCount,
+                    SuccessRate: successCount > 0 ? (successCount / (double)totalRecords) * 100 : 0,
+                    ElapsedMilliseconds: (long)elapsedMs,
+                    BatchId: batchId,
+                    Errors: errors
+                );
+            }
+        }
+    }
+
+    public class StudentCsvRecord
+    {
+        public string FirstName { get; set; } = null!;
+        public string LastName { get; set; } = null!;
+        public DateTime? DateOfBirth { get; set; }
+        public string? Address { get; set; }
+        public string ProgramName { get; set; } = null!;
+    }
+
+    public class CourseCsvRecord
+    {
+        public string CourseName { get; set; } = null!;
+        public int Credits { get; set; }
+        public decimal Price { get; set; }
+        public string ProgramName { get; set; } = null!;
+    }
+}

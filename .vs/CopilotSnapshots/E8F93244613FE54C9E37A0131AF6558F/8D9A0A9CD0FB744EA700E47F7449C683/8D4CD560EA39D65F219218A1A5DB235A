@@ -1,0 +1,103 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using SIMSC_.Application.Interfaces;
+using SIMSC_.Domain.Entities;
+using StudentEntity = SIMSC_.Domain.Entities.Student;
+
+namespace SIMSC_.Pages.Admin
+{
+    [Authorize(Roles = "Admin")]
+    public class DashboardModel : PageModel
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IUserService _userService;
+        private readonly ILogger<DashboardModel> _logger;
+
+        public DashboardModel(IUnitOfWork unitOfWork, IUserService userService, ILogger<DashboardModel> logger)
+        {
+            _unitOfWork = unitOfWork;
+            _userService = userService;
+            _logger = logger;
+        }
+
+        [BindProperty(SupportsGet = true)]
+        public string FilterStatus { get; set; } = "All";
+
+        public List<StudentViewModel> Students { get; set; } = new();
+        public int TotalStudents { get; set; }
+        public int ActiveStudents { get; set; }
+        public int PendingStudents { get; set; }
+        public int ProbationStudents { get; set; }
+
+        public async Task<IActionResult> OnGetAsync()
+        {
+            await LoadStudentsAsync();
+            return Page();
+        }
+
+        public async Task<IActionResult> OnPostAsync(int studentId, string action)
+        {
+            try
+            {
+                if (action == "approve")
+                {
+                    await _userService.ApproveUserAsync(studentId);
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Error: {action}");
+            }
+
+            await LoadStudentsAsync();
+            return Page();
+        }
+
+        private async Task LoadStudentsAsync()
+        {
+            var studentRepo = _unitOfWork.Repository<Student>();
+            var userRepo = _unitOfWork.Repository<User>();
+
+            var students = await studentRepo.ListAsync(orderBy: q => q.OrderByDescending(s => s.StudentId));
+            var users = await userRepo.ListAsync();
+            var userDict = users.ToDictionary(u => u.UserId);
+
+            var viewModels = students.Select(s => new StudentViewModel
+            {
+                StudentId = s.StudentId,
+                FirstName = s.FirstName,
+                LastName = s.LastName,
+                ProgramName = s.Program?.ProgramName ?? "Unknown",
+                Email = s.UserId.HasValue && userDict.TryGetValue(s.UserId.Value, out var user) ? user.Email : "N/A",
+                Status = s.UserId.HasValue && userDict.TryGetValue(s.UserId.Value, out var statusUser)
+                    ? (statusUser.IsActive ? "Active" : "Pending")
+                    : "No Account"
+            }).ToList();
+
+            if (FilterStatus != "All")
+            {
+                Students = viewModels.Where(s => s.Status == FilterStatus).ToList();
+            }
+            else
+            {
+                Students = viewModels;
+            }
+
+            TotalStudents = viewModels.Count;
+            ActiveStudents = viewModels.Count(s => s.Status == "Active");
+            PendingStudents = viewModels.Count(s => s.Status == "Pending");
+            ProbationStudents = 0;
+        }
+
+        public class StudentViewModel
+        {
+            public int StudentId { get; set; }
+            public string FirstName { get; set; } = null!;
+            public string LastName { get; set; } = null!;
+            public string ProgramName { get; set; } = null!;
+            public string Email { get; set; } = null!;
+            public string Status { get; set; } = null!;
+        }
+    }
+}

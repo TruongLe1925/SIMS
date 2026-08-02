@@ -1,0 +1,45 @@
+@model SIMS_V2.Domain.Entities.Course
+@{
+    ViewData["Title"] = "Edit Course";
+}
+
+<h3>Edit Course</h3>
+
+<form asp-action="Edit" method="post" class="row g-3">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <input asp-for="CourseId" type="hidden" />
+
+    <div class="col-md-6">
+        <label asp-for="CourseName" class="form-label"></label>
+        <input asp-for="CourseName" class="form-control" />
+        <span asp-validation-for="CourseName" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Credits" class="form-label"></label>
+        <input asp-for="Credits" class="form-control" />
+        <span asp-validation-for="Credits" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="ProgramId" class="form-label">Program</label>
+        <select asp-for="ProgramId" asp-items="ViewBag.ProgramOptions" class="form-select"></select>
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Update Course</button>
+        <a asp-action="Manage" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

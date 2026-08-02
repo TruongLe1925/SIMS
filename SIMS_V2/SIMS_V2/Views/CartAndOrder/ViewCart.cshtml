@@ -1,0 +1,102 @@
+@model List<SIMS_V2.Domain.Entities.Course>
+@{
+    ViewData["Title"] = "Your Cart";
+    decimal total = ViewBag.Total is decimal value ? value : 0m;
+}
+
+<h3>Your Cart</h3>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">No courses in cart.</div>
+    <a asp-controller="Course" asp-action="Available" class="btn btn-primary">Browse Courses</a>
+}
+else
+{
+    @Html.AntiForgeryToken()
+
+    <table class="table table-striped" id="cartTable">
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Credits</th>
+                <th>Price</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var course in Model)
+        {
+            <tr id="cart-row-@course.CourseId" data-price="@course.Price">
+                <td>@course.CourseName</td>
+                <td>@course.Credits</td>
+                <td class="price">@course.Price.ToString("F2")</td>
+                <td>
+                    <button type="button" class="btn btn-sm btn-outline-danger remove-item" data-courseid="@course.CourseId">Remove Course</button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <div class="mb-3">
+        <strong>Total: $<span id="totalValue">@total.ToString("F2")</span></strong>
+    </div>
+
+    <form asp-action="Checkout" method="post" id="checkoutForm">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-success">Checkout / Complete Registration</button>
+        <a asp-controller="Course" asp-action="Available" class="btn btn-outline-secondary">Continue Shopping</a>
+    </form>
+
+    <script>
+    (function(){
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        function recalcTotal() {
+            let total = 0;
+            document.querySelectorAll('#cartTable tbody tr').forEach(row => {
+                total += Number(row.dataset.price || 0);
+            });
+
+            document.getElementById('totalValue').innerText = total.toFixed(2);
+
+            if (document.querySelectorAll('#cartTable tbody tr').length === 0) {
+                window.location.reload();
+            }
+        }
+
+        async function removeCourse(courseId) {
+            const payload = new URLSearchParams();
+            payload.append('courseId', courseId);
+
+            const response = await fetch('@Url.Action("RemoveFromCart", "CartAndOrder")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'RequestVerificationToken': token
+                },
+                body: payload.toString()
+            });
+
+            if (!response.ok) {
+                alert('Remove failed');
+                return;
+            }
+
+            const data = await response.json();
+            if (data.succeeded) {
+                const row = document.getElementById(`cart-row-${courseId}`);
+                if (row) {
+                    row.remove();
+                    recalcTotal();
+                }
+            }
+        }
+
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', () => removeCourse(btn.dataset.courseid));
+        });
+    })();
+    </script>
+}

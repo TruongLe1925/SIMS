@@ -1,0 +1,72 @@
+@model SIMS_V2.Models.StudentDetailsViewModel
+@{
+    ViewData["Title"] = "My Courses";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>My Learning Progress</h3>
+    <a asp-action="Available" class="btn btn-outline-primary">Browse More Courses</a>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-4">
+        <div class="alert alert-primary mb-0">
+            <strong>Total Courses:</strong> @Model.EnrolledCourses.Count
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="alert alert-success mb-0">
+            <strong>Completed:</strong> @Model.EnrolledCourses.Count(c => string.Equals(c.Status?.Trim(), "COMPLETED", StringComparison.OrdinalIgnoreCase))
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="alert alert-info mb-0">
+            <strong>Enrolled:</strong> @Model.EnrolledCourses.Count(c => string.Equals(c.Status?.Trim(), "ENROLLED", StringComparison.OrdinalIgnoreCase))
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-secondary">
+    <strong>Total Registered Tuition:</strong> @Model.TotalRegisteredTuition.ToString("C")
+</div>
+
+@if (Model.EnrolledCourses.Count == 0)
+{
+    <div class="alert alert-warning">You have not enrolled in any courses yet.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Course ID</th>
+                <th>Course Name</th>
+                <th>Credits</th>
+                <th>Price</th>
+                <th>Semester</th>
+                <th>Status</th>
+                <th>Grade</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.EnrolledCourses)
+        {
+            var badge = string.Equals(item.Status?.Trim(), "COMPLETED", StringComparison.OrdinalIgnoreCase)
+                ? "bg-success"
+                : string.Equals(item.Status?.Trim(), "ENROLLED", StringComparison.OrdinalIgnoreCase)
+                    ? "bg-primary"
+                    : "bg-secondary";
+
+            <tr>
+                <td>@item.CourseId</td>
+                <td>@item.CourseName</td>
+                <td>@item.Credits</td>
+                <td>@item.Price.ToString("C")</td>
+                <td>@item.Semester</td>
+                <td><span class="badge @badge">@item.Status</span></td>
+                <td>@(item.Grade?.ToString("0.00") ?? "-")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

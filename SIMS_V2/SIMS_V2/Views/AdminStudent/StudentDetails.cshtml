@@ -1,0 +1,104 @@
+@model SIMS_V2.Models.StudentDetailsViewModel
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Student Details</h3>
+    <div class="d-flex gap-2">
+        @if (Model.OnlyEnrolledFilter)
+        {
+            <a asp-action="StudentDetails" asp-route-id="@Model.Student.StudentId" asp-route-onlyEnrolled="false" class="btn btn-outline-primary">Show All Courses</a>
+        }
+        else
+        {
+            <a asp-action="StudentDetails" asp-route-id="@Model.Student.StudentId" asp-route-onlyEnrolled="true" class="btn btn-primary">Only ENROLLED</a>
+        }
+
+        <a asp-action="Students" class="btn btn-outline-secondary">Back to Students</a>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Student ID:</strong> @Model.Student.StudentId</p>
+                <p><strong>Full Name:</strong> @Model.Student.FirstName @Model.Student.LastName</p>
+                <p><strong>Program:</strong> @(Model.ProgramName ?? $"Program ID {Model.Student.ProgramId}")</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Date of Birth:</strong> @Model.Student.DateOfBirth?.ToString("yyyy-MM-dd")</p>
+                <p><strong>Address:</strong> @Model.Student.Address</p>
+                <p><strong>User ID:</strong> @(Model.Student.UserId?.ToString() ?? "N/A")</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        <div class="alert alert-info mb-0">
+            <strong>Total Registered Tuition:</strong> @Model.TotalRegisteredTuition.ToString("C")
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="alert alert-secondary mb-0">
+            <strong>Total Shown Tuition:</strong> @Model.TotalDisplayedTuition.ToString("C")
+        </div>
+    </div>
+</div>
+
+<h4>Enrolled Courses</h4>
+
+@if (Model.EnrolledCourses.Count == 0)
+{
+    <div class="alert alert-info">This student has not enrolled in any courses yet.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Course ID</th>
+                <th>Course Name</th>
+                <th>Credits</th>
+                <th>Price</th>
+                <th>Semester</th>
+                <th>Status</th>
+                <th>Grade</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.EnrolledCourses)
+        {
+            <tr>
+                <td>@item.CourseId</td>
+                <td>@item.CourseName</td>
+                <td>@item.Credits</td>
+                <td>@item.Price.ToString("C")</td>
+                <td>@item.Semester</td>
+                <td>@item.Status</td>
+                <td>@(item.Grade?.ToString("0.00") ?? "-")</td>
+                <td>
+                    @if (string.Equals(item.Status?.Trim(), "ENROLLED", StringComparison.OrdinalIgnoreCase))
+                    {
+                        <form asp-action="MarkCompleted" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="studentCourseId" value="@item.StudentCourseId" />
+                            <input type="hidden" name="studentId" value="@Model.Student.StudentId" />
+                            <input type="hidden" name="onlyEnrolled" value="@Model.OnlyEnrolledFilter" />
+                            <button type="submit" class="btn btn-success btn-sm">Mark COMPLETED</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-muted">-</span>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

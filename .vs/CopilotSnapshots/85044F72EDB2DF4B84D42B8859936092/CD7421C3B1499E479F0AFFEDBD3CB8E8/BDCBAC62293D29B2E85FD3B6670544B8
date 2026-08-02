@@ -1,0 +1,119 @@
+﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using SIMS_V2.Application.Interfaces.Repositories;
+using SIMS_V2.Domain.Entities;
+
+namespace SIMS_V2.Controllers;
+
+[Authorize]
+public class CourseController(IUnitOfWork unitOfWork) : Controller
+{
+    [HttpGet]
+    public async Task<IActionResult> Available(CancellationToken cancellationToken)
+    {
+        var userIdText = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (!int.TryParse(userIdText, out var userId))
+        {
+            return Challenge();
+        }
+
+        var student = await unitOfWork.Students.GetByUserIdAsync(userId, cancellationToken);
+        if (student is null)
+        {
+            TempData["Error"] = "Student profile not found for current user.";
+            return View(new List<Course>());
+        }
+
+        var courses = await unitOfWork.Courses.GetByProgramIdAsync(student.ProgramId, cancellationToken);
+        ViewBag.ProgramId = student.ProgramId;
+        return View(courses);
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpGet]
+    public async Task<IActionResult> Manage(CancellationToken cancellationToken)
+    {
+        var courses = await unitOfWork.Courses.GetAllAsync(cancellationToken);
+        return View(courses);
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpGet]
+    public async Task<IActionResult> Create(CancellationToken cancellationToken)
+    {
+        await PopulateProgramsAsync(cancellationToken);
+        return View(new Course());
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(Course course, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
+        {
+            await PopulateProgramsAsync(cancellationToken);
+            return View(course);
+        }
+
+        await unitOfWork.Courses.AddAsync(course, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return RedirectToAction(nameof(Manage));
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
+    {
+        var course = await unitOfWork.Courses.GetByIdAsync(id, cancellationToken);
+        if (course is null)
+        {
+            return NotFound();
+        }
+
+        await PopulateProgramsAsync(cancellationToken);
+        return View(course);
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(Course course, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
+        {
+            await PopulateProgramsAsync(cancellationToken);
+            return View(course);
+        }
+
+        unitOfWork.Courses.Update(course);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return RedirectToAction(nameof(Manage));
+    }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+    {
+        var course = await unitOfWork.Courses.GetByIdAsync(id, cancellationToken);
+        if (course is null)
+        {
+            return NotFound();
+        }
+
+        unitOfWork.Courses.Remove(course);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
+        return RedirectToAction(nameof(Manage));
+    }
+
+    private async Task PopulateProgramsAsync(CancellationToken cancellationToken)
+    {
+        var programs = await unitOfWork.AcademicPrograms.GetAllAsync(cancellationToken);
+        ViewBag.ProgramOptions = programs
+            .Select(x => new SelectListItem(x.ProgramName, x.ProgramId.ToString()))
+            .ToList();
+    }
+}

@@ -1,0 +1,55 @@
+@model SIMS_V2.Domain.Entities.Order
+@{
+    ViewData["Title"] = "Payment";
+}
+
+<h3>Payment for Order #@Model.OrderId</h3>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <p><strong>Status:</strong> @Model.OrderStatus</p>
+        <p><strong>Order Date:</strong> @Model.OrderDate</p>
+        <p><strong>Total Amount:</strong> @Model.TotalAmount.ToString("C")</p>
+    </div>
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Course ID</th>
+            <th>Unit Price</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var detail in Model.OrderDetails)
+    {
+        <tr>
+            <td>@detail.CourseId</td>
+            <td>@detail.UnitPrice.ToString("C")</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@if (!string.Equals(Model.OrderStatus, "PAID", StringComparison.OrdinalIgnoreCase))
+{
+    <div class="d-flex gap-2">
+        <form asp-action="Process" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="OrderId" value="@Model.OrderId" />
+            <input type="hidden" name="PaymentMethod" value="Bank" />
+            <button type="submit" class="btn btn-primary">Pay with Bank</button>
+        </form>
+
+        <form asp-action="Process" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="OrderId" value="@Model.OrderId" />
+            <input type="hidden" name="PaymentMethod" value="Card" />
+            <button type="submit" class="btn btn-success">Pay with Card</button>
+        </form>
+    </div>
+}
+else
+{
+    <div class="alert alert-success">Payment completed and courses enrolled.</div>
+}

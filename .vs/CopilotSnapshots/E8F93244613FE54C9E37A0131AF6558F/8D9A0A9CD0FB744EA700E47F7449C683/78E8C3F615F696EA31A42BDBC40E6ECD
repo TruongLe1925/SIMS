@@ -1,0 +1,110 @@
+﻿@page
+@model ImportCsvModel
+@using Microsoft.AspNetCore.Authorization
+@authorize(Roles = "Admin")
+@{
+    ViewData["Title"] = "CSV Import - Admin";
+}
+
+<div class="container-fluid mt-5">
+    <h1 class="mb-4">Bulk Data Import</h1>
+
+    <!-- Upload Area -->
+    <form id="uploadForm" method="post" enctype="multipart/form-data">
+        <div class="card mb-4">
+            <div class="card-body">
+                <div id="dropzone" style="border: 2px dashed #667eea; padding: 40px; text-align: center; cursor: pointer; border-radius: 8px; background-color: #f8f9ff;">
+                    <div style="font-size: 48px; margin-bottom: 10px;">📁</div>
+                    <h5>Drop your CSV file here</h5>
+                    <p class="text-muted">or click to browse (Max 50MB)</p>
+                    <input type="file" id="fileInput" name="csvFile" accept=".csv,.xlsx" required style="display:none;">
+                </div>
+
+                <div class="mt-3">
+                    <label for="importType" class="form-label">Import Type:</label>
+                    <select name="importType" class="form-select" required>
+                        <option value="">-- Select --</option>
+                        <option value="students">Students</option>
+                        <option value="courses">Courses</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg mt-3 w-100">Start Import</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Import Results -->
+    @if (Model.ImportResult != null)
+    {
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5>Import Statistics</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <h6 class="text-muted">Total Records</h6>
+                        <h2>@Model.ImportResult.TotalRecords</h2>
+                    </div>
+                    <div class="col-md-3">
+                        <h6 class="text-muted">Successful</h6>
+                        <h2 class="text-success">@Model.ImportResult.SuccessCount</h2>
+                    </div>
+                    <div class="col-md-3">
+                        <h6 class="text-muted">Success Rate</h6>
+                        <h2 class="text-info">@Model.ImportResult.SuccessRate.ToString("F1")%</h2>
+                    </div>
+                    <div class="col-md-3">
+                        <h6 class="text-muted">Time (ms)</h6>
+                        <h2>@Model.ImportResult.ElapsedMilliseconds</h2>
+                    </div>
+                </div>
+
+                @if (Model.ImportResult.Errors.Count > 0)
+                {
+                    <div class="mt-4 alert alert-warning">
+                        <strong>Errors:</strong>
+                        <ul class="mb-0">
+                            @foreach (var error in Model.ImportResult.Errors.Take(10))
+                            {
+                                <li>@error</li>
+                            }
+                            @if (Model.ImportResult.Errors.Count > 10)
+                            {
+                                <li>... and @(Model.ImportResult.Errors.Count - 10) more</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    #dropzone:hover {
+        background-color: #f0f1ff;
+        border-color: #764ba2;
+    }
+</style>
+
+<script>
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.style.backgroundColor = '#f0f1ff';
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.style.backgroundColor = '#f8f9ff');
+    dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.style.backgroundColor = '#f8f9ff';
+        fileInput.files = e.dataTransfer.files;
+    });
+</script>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

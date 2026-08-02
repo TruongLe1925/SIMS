@@ -1,0 +1,82 @@
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using SIMSC_.Application.Interfaces;
+using System.Security.Claims;
+
+namespace SIMSC_.Pages.Account
+{
+    public class LoginModel : PageModel
+    {
+        private readonly IUserService _userService;
+        private readonly ILogger<LoginModel> _logger;
+
+        public LoginModel(IUserService userService, ILogger<LoginModel> logger)
+        {
+            _userService = userService;
+            _logger = logger;
+        }
+
+        [BindProperty]
+        public string Username { get; set; } = null!;
+
+        [BindProperty]
+        public string Password { get; set; } = null!;
+
+        [BindProperty]
+        public bool RememberMe { get; set; }
+
+        public string? ErrorMessage { get; set; }
+
+        public IActionResult OnGet()
+        {
+            if (User.Identity?.IsAuthenticated == true)
+                return RedirectToPage("/Index");
+            return Page();
+        }
+
+        public async Task<IActionResult> OnPostAsync()
+        {
+            if (string.IsNullOrWhiteSpace(Username) || string.IsNullOrWhiteSpace(Password))
+            {
+                ErrorMessage = "Username and password required.";
+                return Page();
+            }
+
+            var authResult = await _userService.AuthenticateAsync(Username, Password);
+
+            if (authResult == null)
+            {
+                ErrorMessage = "Invalid credentials or account pending approval.";
+                return Page();
+            }
+
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier, authResult.UserId.ToString()),
+                new Claim(ClaimTypes.Name, authResult.Username),
+                new Claim(ClaimTypes.Email, authResult.Email),
+                new Claim(ClaimTypes.Role, authResult.RoleName)
+            };
+
+            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var authProperties = new AuthenticationProperties
+            {
+                IsPersistent = RememberMe,
+                ExpiresUtc = DateTimeOffset.UtcNow.AddDays(14)
+            };
+
+            await HttpContext.SignInAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme,
+                new ClaimsPrincipal(claimsIdentity),
+                authProperties);
+
+            _logger.LogInformation($"User '{Username}' logged in. Role: '{authResult.RoleName}'");
+
+            return authResult.RoleName.Equals("Admin", StringComparison.OrdinalIgnoreCase)
+                ? RedirectToPage("/Admin/Dashboard")
+                : RedirectToPage("/Student/Courses");
+        }
+    }
+}

@@ -1,0 +1,231 @@
+﻿using SIMSC_.Application.Interfaces;
+using SIMSC_.Domain.Entities;
+using BCryptNet = BCrypt.Net.BCrypt;
+
+namespace SIMSC_.Infrastructure.Services
+{
+    public class UserService : IUserService
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly ILogger<UserService> _logger;
+
+        public UserService(IUnitOfWork unitOfWork, ILogger<UserService> logger)
+        {
+            _unitOfWork = unitOfWork;
+            _logger = logger;
+        }
+
+        public async Task<UserRegistrationResult> RegisterAsync(string username, string email, string password, int? roleId = null, CancellationToken ct = default)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+                    return new UserRegistrationResult(false, "Username, email, and password are required.");
+
+                var userRepo = _unitOfWork.Repository<User>();
+                if (await userRepo.AnyAsync(u => u.Username.ToLower() == username.ToLower(), ct))
+                    return new UserRegistrationResult(false, "Username already exists.");
+
+                if (await userRepo.AnyAsync(u => u.Email.ToLower() == email.ToLower(), ct))
+                    return new UserRegistrationResult(false, "Email already exists.");
+
+                var passwordHash = BCryptNet.HashPassword(password);
+
+                var user = new User
+                {
+                    Username = username,
+                    Email = email,
+                    PasswordHash = passwordHash,
+                    RoleId = roleId ?? 2,  // Default to Student (RoleId=2), IsActive=false until admin approves
+                    IsActive = false
+                };
+
+                await userRepo.AddAsync(user, ct);
+                await _unitOfWork.SaveChangesAsync(ct);
+
+                _logger.LogInformation($"User '{username}' registered successfully. Awaiting admin approval.");
+                return new UserRegistrationResult(true, null, user.UserId);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Registration error");
+                return new UserRegistrationResult(false, "An error occurred during registration.");
+            }
+        }
+
+        public async Task<UserAuthResult?> AuthenticateAsync(string username, string password, CancellationToken ct = default)
+        {
+            try
+            {
+                var userRepo = _unitOfWork.Repository<User>();
+                var user = await userRepo.FirstOrDefaultAsync(u => u.Username.ToLower() == username.ToLower(), ct);
+
+                if (user == null)
+                {
+                    _logger.LogWarning($"Login attempt with non-existent username: {username}");
+                    return null;
+                }
+
+                if (!user.IsActive)
+                {
+                    _logger.LogWarning($"Login attempt by inactive user: {username}");
+                    return null;
+                }
+
+                bool passwordValid;
+                try
+                {
+                    passwordValid = BCryptNet.Verify(password, user.PasswordHash);
+                }
+                catch (Exception bcryptEx)
+                {
+                    _logger.LogError(bcryptEx, $"BCrypt verify failed for user '{username}'. Hash prefix: '{(user.PasswordHash.Length >= 7 ? user.PasswordHash[..7] : user.PasswordHash)}'");
+                    return null;
+                }
+
+                if (!passwordValid)
+                {
+                    _logger.LogWarning($"Invalid password for user: {username}");
+                    return null;
+                }
+
+                // Load Role separately (generic repo does not Include navigation props)
+                // Normalize to Title Case so "ADMIN"->"Admin", "STUDENT"->"Student"
+                string roleName = "Unknown";
+                var role = await _unitOfWork.Repository<Role>().GetByIdAsync(user.RoleId, ct);
+                    var raw = role?.RoleName ?? "Unknown";
+                    roleName = raw switch
+                    {
+                        "ADMIN" => "Admin",
+                        "STUDENT" => "Student",
+                        _ => System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(raw.ToLower())
+                    };
+                }
+
+                return new UserAuthResult(
+                    user.UserId,
+                    user.Username,
+                    user.Email,
+                    roleName,
+                    user.IsActive
+                );
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Authentication error");
+                return null;
+            }
+        }
+
+        public async Task<UserDto?> GetUserByIdAsync(int userId, CancellationToken ct = default)
+        {
+            var userRepo = _unitOfWork.Repository<User>();
+            var user = await userRepo.GetByIdAsync(userId, ct);
+
+            if (user == null) return null;
+
+            return new UserDto(
+                user.UserId,
+                user.Username,
+                user.Email,
+                user.Role?.RoleName ?? "Unknown",
+                user.IsActive
+            );
+        }
+
+        public async Task<UserDto?> GetUserByUsernameAsync(string username, CancellationToken ct = default)
+        {
+            var userRepo = _unitOfWork.Repository<User>();
+            var user = await userRepo.FirstOrDefaultAsync(u => u.Username.ToLower() == username.ToLower(), ct);
+
+            if (user == null) return null;
+
+            return new UserDto(
+                user.UserId,
+                user.Username,
+                user.Email,
+                user.Role?.RoleName ?? "Unknown",
+                user.IsActive
+            );
+        }
+
+        public async Task<PagedResult<UserDto>> ListUsersAsync(int pageNumber = 1, int pageSize = 10, string? roleFilter = null, CancellationToken ct = default)
+        {
+            var userRepo = _unitOfWork.Repository<User>();
+
+            var users = await userRepo.ListAsync(
+                predicate: roleFilter != null ? u => u.Role!.RoleName == roleFilter : null,
+                orderBy: q => q.OrderBy(u => u.Username),
+                ct: ct
+            );
+
+            var totalCount = users.Count();
+            var pagedUsers = users
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .Select(u => new UserDto(u.UserId, u.Username, u.Email, u.Role?.RoleName ?? "Unknown", u.IsActive))
+                .ToList();
+
+            return new PagedResult<UserDto>(pagedUsers, totalCount, pageNumber, pageSize);
+        }
+
+        public async Task<bool> ApproveUserAsync(int userId, CancellationToken ct = default)
+        {
+            try
+            {
+                var userRepo = _unitOfWork.Repository<User>();
+                var user = await userRepo.GetByIdAsync(userId, ct);
+
+                if (user == null)
+                {
+                    _logger.LogWarning($"User approval failed: User {userId} not found.");
+                    return false;
+                }
+
+                user.IsActive = true;
+                userRepo.Update(user);
+                await _unitOfWork.SaveChangesAsync(ct);
+
+                _logger.LogInformation($"User {user.Username} (ID: {userId}) approved by admin.");
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Error approving user {userId}");
+                return false;
+            }
+        }
+
+        public async Task<bool> DeactivateUserAsync(int userId, CancellationToken ct = default)
+        {
+            try
+            {
+                var userRepo = _unitOfWork.Repository<User>();
+                var user = await userRepo.GetByIdAsync(userId, ct);
+
+                if (user == null)
+                {
+                    _logger.LogWarning($"User deactivation failed: User {userId} not found.");
+                    return false;
+                }
+
+                user.IsActive = false;
+                userRepo.Update(user);
+                await _unitOfWork.SaveChangesAsync(ct);
+
+                _logger.LogInformation($"User {user.Username} (ID: {userId}) deactivated.");
+                return true;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Error deactivating user {userId}");
+                return false;
+            }
+        }
+
+        public async Task<bool> UserExistsAsync(string username, CancellationToken ct = default)
+        {
+            var userRepo = _unitOfWork.Repository<User>();
+            return await userRepo.AnyAsync(u => u.Username.ToLower() == username.ToLower(), ct);
+        }
+    }

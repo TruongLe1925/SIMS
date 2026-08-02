@@ -1,0 +1,10 @@
+﻿# EditorConfig is awesome: https://EditorConfig.org
+
+# top-most EditorConfig file
+root = true
+
+# C# files
+[*.cs]
+
+# Disable SponsorLink analyzer warnings
+dotnet_diagnostic.DSL001.severity = none

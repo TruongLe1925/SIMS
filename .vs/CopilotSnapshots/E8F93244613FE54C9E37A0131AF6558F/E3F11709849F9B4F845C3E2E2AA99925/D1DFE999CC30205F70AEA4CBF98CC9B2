@@ -1,0 +1,10 @@
+﻿# All files
+[*]
+
+# Code style rules
+[*.{cs,csx}]
+
+# Disable SponsorLink analyzer
+is_global = true
+
+dotnet_diagnostic.DSL001.severity = silent

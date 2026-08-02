@@ -1,0 +1,86 @@
+@model IReadOnlyList<SIMS_V2.Application.DTOs.Admin.PendingUserDto>
+@{
+    ViewData["Title"] = "Pending Approvals";
+}
+
+<h3>Pending Student Account Approvals</h3>
+
+@Html.AntiForgeryToken()
+<table class="table table-bordered table-striped mt-3" id="pendingTable">
+    <thead>
+        <tr>
+            <th>User ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model)
+    {
+        <tr id="row-@user.UserId">
+            <td>@user.UserId</td>
+            <td>@user.Username</td>
+            <td>@user.Email</td>
+            <td class="status">@(user.IsActive ? "Active" : "Pending")</td>
+            <td>
+                <button type="button" class="btn btn-success btn-sm btn-approve" data-userid="@user.UserId">Approve</button>
+                <button type="button" class="btn btn-danger btn-sm btn-reject" data-userid="@user.UserId">Reject</button>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<a asp-action="Students" class="btn btn-outline-primary">Manage Students</a>
+
+@section Scripts {
+<script>
+(function(){
+    const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+    async function sendApproval(userId, approve) {
+        const payload = new URLSearchParams();
+        payload.append("UserId", userId);
+        payload.append("Approve", approve);
+
+        const response = await fetch('@Url.Action("HandleApproval", "AdminStudent")', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'RequestVerificationToken': token
+            },
+            body: payload.toString()
+        });
+
+        if (!response.ok) {
+            alert('Request failed.');
+            return;
+        }
+
+        const data = await response.json();
+        if (!data.succeeded) {
+            alert(data.message || 'Operation failed.');
+            return;
+        }
+
+        const row = document.getElementById(`row-${userId}`);
+        if (row) {
+            row.querySelector('.status').innerText = approve ? 'Active' : 'Pending';
+            if (approve) {
+                row.remove();
+            }
+        }
+    }
+
+    document.querySelectorAll('.btn-approve').forEach(btn => {
+        btn.addEventListener('click', () => sendApproval(btn.dataset.userid, true));
+    });
+
+    document.querySelectorAll('.btn-reject').forEach(btn => {
+        btn.addEventListener('click', () => sendApproval(btn.dataset.userid, false));
+    });
+})();
+</script>
+}

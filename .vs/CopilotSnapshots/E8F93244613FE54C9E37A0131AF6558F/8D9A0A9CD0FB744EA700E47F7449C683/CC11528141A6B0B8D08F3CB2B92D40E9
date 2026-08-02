@@ -1,0 +1,100 @@
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using SIMSC_.Application.Interfaces;
+using SIMSC_.Domain.Entities;
+using System.Security.Claims;
+
+namespace SIMSC_.Pages.Student
+{
+    [Authorize(Roles = "Student")]
+    public class CoursesModel : PageModel
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IEnrollmentService _enrollmentService;
+        private readonly ILogger<CoursesModel> _logger;
+
+        public CoursesModel(IUnitOfWork unitOfWork, IEnrollmentService enrollmentService, ILogger<CoursesModel> logger)
+        {
+            _unitOfWork = unitOfWork;
+            _enrollmentService = enrollmentService;
+            _logger = logger;
+        }
+
+        public List<CourseViewModel> Courses { get; set; } = new();
+
+        [BindProperty]
+        public List<int> SelectedCourses { get; set; } = new();
+
+        [BindProperty]
+        public string PaymentMethod { get; set; } = "mockgateway";
+
+        public async Task<IActionResult> OnGetAsync()
+        {
+            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "0");
+            var studentRepo = _unitOfWork.Repository<Student>();
+            var student = await studentRepo.FirstOrDefaultAsync(s => s.UserId == userId);
+
+            if (student == null)
+            {
+                return RedirectToPage("/Account/Login");
+            }
+
+            var courseRepo = _unitOfWork.Repository<Course>();
+            var courses = await courseRepo.ListAsync(c => c.ProgramId == student.ProgramId);
+
+            Courses = courses.Select(c => new CourseViewModel
+            {
+                CourseId = c.CourseId,
+                CourseName = c.CourseName,
+                Credits = c.Credits,
+                Price = c.Price
+            }).ToList();
+
+            return Page();
+        }
+
+        public async Task<IActionResult> OnPostAsync()
+        {
+            if (SelectedCourses == null || SelectedCourses.Count == 0)
+            {
+                TempData["Error"] = "Select at least one course.";
+                return await OnGetAsync();
+            }
+
+            var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "0");
+            var studentRepo = _unitOfWork.Repository<Student>();
+            var student = await studentRepo.FirstOrDefaultAsync(s => s.UserId == userId);
+
+            if (student == null)
+            {
+                return RedirectToPage("/Account/Login");
+            }
+
+            var result = await _enrollmentService.RegisterCoursesAsync(
+                student.StudentId,
+                SelectedCourses,
+                PaymentMethod
+            );
+
+            if (result.Success)
+            {
+                TempData["Message"] = $"Enrolled! Order: {result.OrderId}";
+                return RedirectToPage("/Student/Orders");
+            }
+            else
+            {
+                TempData["Error"] = result.ErrorMessage;
+                return await OnGetAsync();
+            }
+        }
+
+        public class CourseViewModel
+        {
+            public int CourseId { get; set; }
+            public string CourseName { get; set; } = null!;
+            public int Credits { get; set; }
+            public decimal Price { get; set; }
+        }
+    }
+}

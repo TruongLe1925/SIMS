@@ -1,0 +1,43 @@
+@model IReadOnlyList<SIMS_V2.Domain.Entities.Student>
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Student Profiles</h3>
+    <a asp-action="CreateStudent" class="btn btn-primary">Add Student</a>
+</div>
+
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Program ID</th>
+            <th>Date of Birth</th>
+            <th>Address</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var student in Model)
+    {
+        <tr>
+            <td>@student.StudentId</td>
+            <td>@student.FirstName @student.LastName</td>
+            <td>@student.ProgramId</td>
+            <td>@student.DateOfBirth?.ToString("yyyy-MM-dd")</td>
+            <td>@student.Address</td>
+            <td class="d-flex gap-2">
+                <a asp-action="StudentDetails" asp-route-id="@student.StudentId" class="btn btn-info btn-sm">View Details</a>
+                <a asp-action="EditStudent" asp-route-id="@student.StudentId" class="btn btn-warning btn-sm">Edit</a>
+                <form asp-action="DeleteStudent" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@student.StudentId" />
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
