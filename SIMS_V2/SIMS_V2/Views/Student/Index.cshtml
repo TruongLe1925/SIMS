@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="mb-3">Welcome, @ViewBag.StudentName</h2>
+        <p class="text-muted">Student Dashboard</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Register Courses</h5>
+                <p class="card-text">Register for new courses</p>
+                <a asp-action="RegisterCourse" class="btn btn-light btn-sm">Register Now</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Enroll Classes</h5>
+                <p class="card-text">Enroll in class sections</p>
+                <a asp-action="EnrollClass" class="btn btn-light btn-sm">Enroll Now</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">My Grades</h5>
+                <p class="card-text">View your academic records</p>
+                <a asp-action="Grades" class="btn btn-light btn-sm">View Grades</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a asp-action="MyEnrollments" class="btn btn-primary me-2">My Enrollments</a>
+                <a asp-action="RegisterCourse" class="btn btn-outline-primary">Browse Courses</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+@model IReadOnlyList<SIMS_V2.Domain.Entities.Enrollment>
+@{
+    ViewData["Title"] = "Class Students";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h3>Class Students</h3>
+        <p class="text-muted mb-0">Class: @ViewBag.ClassCode</p>
+    </div>
+    <a asp-action="MyClasses" class="btn btn-outline-secondary">Back to Classes</a>
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Enrollment Date</th>
+            <th>Current Grade</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (Model != null && Model.Count > 0)
+    {
+        @foreach (var enrollment in Model)
+        {
+            <tr>
+                <td>@enrollment.Student?.StudentId</td>
+                <td>@enrollment.Student?.FirstName @enrollment.Student?.LastName</td>
+                <td>@enrollment.EnrollmentDate.ToString("yyyy-MM-dd")</td>
+                <td>@(enrollment.Grade?.ToString("F2") ?? "Not graded")</td>
+                <td>
+                    <span class="badge @(enrollment.Status == "Passed" ? "bg-success" : enrollment.Status == "Failed" ? "bg-danger" : "bg-secondary")">
+                        @enrollment.Status
+                    </span>
+                </td>
+                <td>
+                    <form asp-action="GradeStudent" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="enrollmentId" value="@enrollment.EnrollmentId" />
+                        <input type="hidden" name="classId" value="@ViewBag.ClassId" />
+                        <div class="input-group input-group-sm">
+                            <input type="number" name="grade" class="form-control" placeholder="Grade (0-10)" step="0.1" min="0" max="10" style="width: 120px;" />
+                            <button type="submit" class="btn btn-primary">Grade</button>
+                        </div>
+                    </form>
+                </td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr>
+            <td colspan="6" class="text-center">No students enrolled in this class</td>
+        </tr>
+    }
+    </tbody>
+</table>

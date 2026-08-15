@@ -84,6 +84,11 @@ public class AuthController(IAuthService authService, IUnitOfWork unitOfWork) : 
             return RedirectToAction("Dashboard", "AdminStudent");
         }
 
+        if (string.Equals(result.RoleName, "Lecturer", StringComparison.OrdinalIgnoreCase))
+        {
+            return RedirectToAction("Manage", "Course");
+        }
+
         return RedirectToAction("Available", "Course");
     }
 

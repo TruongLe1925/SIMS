@@ -1,0 +1,58 @@
+@model SIMS_V2.Models.StudentProfileViewModel
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>My Profile</h3>
+    <div>
+        <a asp-action="EditProfile" class="btn btn-primary">Edit Profile</a>
+        <a asp-action="ChangePassword" class="btn btn-warning">Change Password</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to Dashboard</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Personal Information</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Student ID:</dt>
+                    <dd class="col-sm-8">@Model.StudentId</dd>
+
+                    <dt class="col-sm-4">Name:</dt>
+                    <dd class="col-sm-8">@Model.FirstName @Model.LastName</dd>
+
+                    <dt class="col-sm-4">Date of Birth:</dt>
+                    <dd class="col-sm-8">@Model.DateOfBirth?.ToString("yyyy-MM-dd") ?? "Not specified"</dd>
+
+                    <dt class="col-sm-4">Address:</dt>
+                    <dd class="col-sm-8">@Model.Address ?? "Not specified"</dd>
+
+                    <dt class="col-sm-4">Program:</dt>
+                    <dd class="col-sm-8">@ViewBag.ProgramName</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Account Information</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-5">Username:</dt>
+                    <dd class="col-sm-7">@Model.Username</dd>
+
+                    <dt class="col-sm-5">Email:</dt>
+                    <dd class="col-sm-7">@Model.Email</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>

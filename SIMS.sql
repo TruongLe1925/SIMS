@@ -95,3 +95,53 @@ CREATE TABLE PAYMENTS (
     FOREIGN KEY (OrderID) REFERENCES ORDERS(OrderID)
 );
 GO
+
+USE SIMS_V2_DB;
+GO
+
+-- =============================================
+-- A. BỔ SUNG BẢNG GIẢNG VIÊN (INSTRUCTORS)
+-- =============================================
+CREATE TABLE INSTRUCTORS (
+    InstructorID INT PRIMARY KEY IDENTITY(1,1),
+    FirstName NVARCHAR(50) NOT NULL,
+    LastName NVARCHAR(50) NOT NULL,
+    Email VARCHAR(100) UNIQUE NOT NULL,
+    Department NVARCHAR(100), -- Khoa / Bộ môn
+    UserID INT NULL UNIQUE,   -- Liên kết tài khoản đăng nhập (Role Lecturers/GV)
+    FOREIGN KEY (UserID) REFERENCES USERS(UserID)
+);
+GO
+
+-- =============================================
+-- B. BỔ SUNG BẢNG LỚP HỌC (CLASSES)
+-- Mỗi lớp gắn liền với 1 môn học, 1 giảng viên dạy và 1 học kỳ
+-- =============================================
+CREATE TABLE CLASSES (
+    ClassID INT PRIMARY KEY IDENTITY(1,1),
+    ClassCode VARCHAR(20) UNIQUE NOT NULL, -- Ví dụ: PRN231_SE1701
+    CourseID INT NOT NULL,
+    InstructorID INT NOT NULL,              -- Giảng viên quản lý / giảng dạy lớp này
+    Semester VARCHAR(20) NOT NULL,          -- Ví dụ: Summer2026, Fall2026
+    MaxCapacity INT DEFAULT 40,             -- Sĩ số tối đa
+    FOREIGN KEY (CourseID) REFERENCES COURSES(CourseID),
+    FOREIGN KEY (InstructorID) REFERENCES INSTRUCTORS(InstructorID)
+);
+GO
+
+-- =============================================
+-- C. BỔ SUNG BẢNG ĐĂNG KÝ LỚP / BẢNG ĐIỂM (ENROLLMENTS)
+-- Thay thế hoặc nâng cấp vai trò của STUDENT_COURSES
+-- =============================================
+CREATE TABLE ENROLLMENTS (
+    EnrollmentID INT PRIMARY KEY IDENTITY(1,1),
+    StudentID INT NOT NULL,
+    ClassID INT NOT NULL,
+    EnrollmentDate DATETIME DEFAULT GETDATE(),
+    Grade FLOAT NULL,                       -- Giảng viên sẽ UPDATE cột này khi chấm điểm
+    Status VARCHAR(20) DEFAULT 'Enrolled',  -- Enrolled, Passed, Failed, Dropped
+    CONSTRAINT UQ_Student_Class UNIQUE (StudentID, ClassID), -- Mỗi SV chỉ enroll 1 lần / 1 lớp
+    FOREIGN KEY (StudentID) REFERENCES STUDENTS(StudentID),
+    FOREIGN KEY (ClassID) REFERENCES CLASSES(ClassID)
+);
+GO

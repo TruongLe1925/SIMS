@@ -1,0 +1,57 @@
+@model IReadOnlyList<SIMS_V2.Domain.Entities.StudentCourse>
+@{
+    ViewData["Title"] = "My Grades";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>My Grades</h3>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to Dashboard</a>
+</div>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Credits</th>
+                <th>Semester</th>
+                <th>Grade</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var studentCourse in Model)
+        {
+            <tr>
+                <td>@studentCourse.Course?.CourseName</td>
+                <td>@studentCourse.Course?.Credits</td>
+                <td>@studentCourse.Semester</td>
+                <td>@(studentCourse.Grade?.ToString("F2") ?? "Not graded")</td>
+                <td>
+                    <span class="badge @(studentCourse.Status == "Passed" ? "bg-success" : studentCourse.Status == "Failed" ? "bg-danger" : "bg-secondary")">
+                        @studentCourse.Status
+                    </span>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    
+    <div class="mt-3">
+        <h5>Summary</h5>
+        <p>Total Courses: @Model.Count</p>
+        <p>Passed: @Model.Count(sc => sc.Status == "Passed")</p>
+        <p>Failed: @Model.Count(sc => sc.Status == "Failed")</p>
+        @if (Model.Any(sc => sc.Grade.HasValue))
+        {
+            <p>Average Grade: @Model.Where(sc => sc.Grade.HasValue).Average(sc => sc.Grade.Value).ToString("F2")</p>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        No grade records found. Register for courses and complete enrollments to see your grades here.
+    </div>
+}

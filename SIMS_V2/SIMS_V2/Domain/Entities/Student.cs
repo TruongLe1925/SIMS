@@ -37,4 +37,5 @@ public class Student
     public User? User { get; set; }
     public ICollection<StudentCourse> StudentCourses { get; set; } = new List<StudentCourse>();
     public ICollection<Order> Orders { get; set; } = new List<Order>();
+    public ICollection<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
 }

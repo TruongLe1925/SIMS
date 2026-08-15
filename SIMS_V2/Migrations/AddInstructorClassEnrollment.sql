@@ -1,0 +1,189 @@
+﻿IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+GO
+
+BEGIN TRANSACTION;
+CREATE TABLE [ACADEMIC_PROGRAMS] (
+    [ProgramID] int NOT NULL IDENTITY,
+    [ProgramName] nvarchar(100) NOT NULL,
+    [Description] text NULL,
+    CONSTRAINT [PK_ACADEMIC_PROGRAMS] PRIMARY KEY ([ProgramID])
+);
+
+CREATE TABLE [ROLES] (
+    [RoleID] int NOT NULL IDENTITY,
+    [RoleName] nvarchar(50) NOT NULL,
+    CONSTRAINT [PK_ROLES] PRIMARY KEY ([RoleID])
+);
+
+CREATE TABLE [COURSES] (
+    [CourseID] int NOT NULL IDENTITY,
+    [CourseName] nvarchar(100) NOT NULL,
+    [Credits] int NOT NULL,
+    [Price] decimal(18,2) NOT NULL,
+    [ProgramID] int NOT NULL,
+    CONSTRAINT [PK_COURSES] PRIMARY KEY ([CourseID]),
+    CONSTRAINT [FK_COURSES_ACADEMIC_PROGRAMS_ProgramID] FOREIGN KEY ([ProgramID]) REFERENCES [ACADEMIC_PROGRAMS] ([ProgramID]) ON DELETE NO ACTION
+);
+
+CREATE TABLE [USERS] (
+    [UserID] int NOT NULL IDENTITY,
+    [Username] nvarchar(50) NOT NULL,
+    [PasswordHash] nvarchar(255) NOT NULL,
+    [Email] nvarchar(100) NOT NULL,
+    [RoleID] int NOT NULL,
+    [IsActive] bit NOT NULL DEFAULT CAST(1 AS bit),
+    CONSTRAINT [PK_USERS] PRIMARY KEY ([UserID]),
+    CONSTRAINT [FK_USERS_ROLES_RoleID] FOREIGN KEY ([RoleID]) REFERENCES [ROLES] ([RoleID]) ON DELETE NO ACTION
+);
+
+CREATE TABLE [INSTRUCTORS] (
+    [InstructorID] int NOT NULL IDENTITY,
+    [FirstName] nvarchar(50) NOT NULL,
+    [LastName] nvarchar(50) NOT NULL,
+    [Email] nvarchar(100) NOT NULL,
+    [Department] nvarchar(100) NULL,
+    [UserID] int NULL,
+    CONSTRAINT [PK_INSTRUCTORS] PRIMARY KEY ([InstructorID]),
+    CONSTRAINT [FK_INSTRUCTORS_USERS_UserID] FOREIGN KEY ([UserID]) REFERENCES [USERS] ([UserID]) ON DELETE SET NULL
+);
+
+CREATE TABLE [STUDENTS] (
+    [StudentID] int NOT NULL IDENTITY,
+    [FirstName] nvarchar(50) NOT NULL,
+    [LastName] nvarchar(50) NOT NULL,
+    [DateOfBirth] date NULL,
+    [Address] nvarchar(255) NULL,
+    [ProgramID] int NOT NULL,
+    [UserID] int NULL,
+    CONSTRAINT [PK_STUDENTS] PRIMARY KEY ([StudentID]),
+    CONSTRAINT [FK_STUDENTS_ACADEMIC_PROGRAMS_ProgramID] FOREIGN KEY ([ProgramID]) REFERENCES [ACADEMIC_PROGRAMS] ([ProgramID]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_STUDENTS_USERS_UserID] FOREIGN KEY ([UserID]) REFERENCES [USERS] ([UserID]) ON DELETE SET NULL
+);
+
+CREATE TABLE [CLASSES] (
+    [ClassID] int NOT NULL IDENTITY,
+    [ClassCode] nvarchar(20) NOT NULL,
+    [CourseID] int NOT NULL,
+    [InstructorID] int NOT NULL,
+    [Semester] nvarchar(20) NOT NULL,
+    [MaxCapacity] int NULL DEFAULT 40,
+    CONSTRAINT [PK_CLASSES] PRIMARY KEY ([ClassID]),
+    CONSTRAINT [FK_CLASSES_COURSES_CourseID] FOREIGN KEY ([CourseID]) REFERENCES [COURSES] ([CourseID]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_CLASSES_INSTRUCTORS_InstructorID] FOREIGN KEY ([InstructorID]) REFERENCES [INSTRUCTORS] ([InstructorID]) ON DELETE NO ACTION
+);
+
+CREATE TABLE [ORDERS] (
+    [OrderID] int NOT NULL IDENTITY,
+    [StudentID] int NOT NULL,
+    [OrderDate] datetime NOT NULL DEFAULT (GETDATE()),
+    [TotalAmount] decimal(18,2) NOT NULL,
+    [OrderStatus] nvarchar(50) NOT NULL,
+    CONSTRAINT [PK_ORDERS] PRIMARY KEY ([OrderID]),
+    CONSTRAINT [FK_ORDERS_STUDENTS_StudentID] FOREIGN KEY ([StudentID]) REFERENCES [STUDENTS] ([StudentID]) ON DELETE NO ACTION
+);
+
+CREATE TABLE [STUDENT_COURSES] (
+    [StudentCourseID] int NOT NULL IDENTITY,
+    [StudentID] int NOT NULL,
+    [CourseID] int NOT NULL,
+    [Semester] nvarchar(20) NOT NULL,
+    [Grade] float NULL,
+    [Status] nvarchar(20) NULL,
+    CONSTRAINT [PK_STUDENT_COURSES] PRIMARY KEY ([StudentCourseID]),
+    CONSTRAINT [FK_STUDENT_COURSES_COURSES_CourseID] FOREIGN KEY ([CourseID]) REFERENCES [COURSES] ([CourseID]) ON DELETE CASCADE,
+    CONSTRAINT [FK_STUDENT_COURSES_STUDENTS_StudentID] FOREIGN KEY ([StudentID]) REFERENCES [STUDENTS] ([StudentID]) ON DELETE CASCADE
+);
+
+CREATE TABLE [ENROLLMENTS] (
+    [EnrollmentID] int NOT NULL IDENTITY,
+    [StudentID] int NOT NULL,
+    [ClassID] int NOT NULL,
+    [EnrollmentDate] datetime NOT NULL DEFAULT (GETDATE()),
+    [Grade] float NULL,
+    [Status] nvarchar(20) NULL DEFAULT N'Enrolled',
+    CONSTRAINT [PK_ENROLLMENTS] PRIMARY KEY ([EnrollmentID]),
+    CONSTRAINT [FK_ENROLLMENTS_CLASSES_ClassID] FOREIGN KEY ([ClassID]) REFERENCES [CLASSES] ([ClassID]) ON DELETE CASCADE,
+    CONSTRAINT [FK_ENROLLMENTS_STUDENTS_StudentID] FOREIGN KEY ([StudentID]) REFERENCES [STUDENTS] ([StudentID]) ON DELETE CASCADE
+);
+
+CREATE TABLE [ORDER_DETAILS] (
+    [OrderDetailID] int NOT NULL IDENTITY,
+    [OrderID] int NOT NULL,
+    [CourseID] int NOT NULL,
+    [UnitPrice] decimal(18,2) NOT NULL,
+    CONSTRAINT [PK_ORDER_DETAILS] PRIMARY KEY ([OrderDetailID]),
+    CONSTRAINT [FK_ORDER_DETAILS_COURSES_CourseID] FOREIGN KEY ([CourseID]) REFERENCES [COURSES] ([CourseID]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_ORDER_DETAILS_ORDERS_OrderID] FOREIGN KEY ([OrderID]) REFERENCES [ORDERS] ([OrderID]) ON DELETE CASCADE
+);
+
+CREATE TABLE [PAYMENTS] (
+    [PaymentID] int NOT NULL IDENTITY,
+    [OrderID] int NOT NULL,
+    [PaymentDate] datetime NOT NULL DEFAULT (GETDATE()),
+    [PaymentMethod] nvarchar(50) NOT NULL,
+    [AmountPaid] decimal(18,2) NOT NULL,
+    [PaymentStatus] nvarchar(50) NOT NULL,
+    CONSTRAINT [PK_PAYMENTS] PRIMARY KEY ([PaymentID]),
+    CONSTRAINT [FK_PAYMENTS_ORDERS_OrderID] FOREIGN KEY ([OrderID]) REFERENCES [ORDERS] ([OrderID]) ON DELETE CASCADE
+);
+
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'RoleID', N'RoleName') AND [object_id] = OBJECT_ID(N'[ROLES]'))
+    SET IDENTITY_INSERT [ROLES] ON;
+INSERT INTO [ROLES] ([RoleID], [RoleName])
+VALUES (1, N'Admin'),
+(2, N'User'),
+(3, N'Lecturer');
+IF EXISTS (SELECT * FROM [sys].[identity_columns] WHERE [name] IN (N'RoleID', N'RoleName') AND [object_id] = OBJECT_ID(N'[ROLES]'))
+    SET IDENTITY_INSERT [ROLES] OFF;
+
+CREATE UNIQUE INDEX [IX_CLASSES_ClassCode] ON [CLASSES] ([ClassCode]);
+
+CREATE INDEX [IX_CLASSES_CourseID] ON [CLASSES] ([CourseID]);
+
+CREATE INDEX [IX_CLASSES_InstructorID] ON [CLASSES] ([InstructorID]);
+
+CREATE INDEX [IX_COURSES_ProgramID] ON [COURSES] ([ProgramID]);
+
+CREATE INDEX [IX_ENROLLMENTS_ClassID] ON [ENROLLMENTS] ([ClassID]);
+
+CREATE UNIQUE INDEX [IX_ENROLLMENTS_StudentID_ClassID] ON [ENROLLMENTS] ([StudentID], [ClassID]);
+
+CREATE UNIQUE INDEX [IX_INSTRUCTORS_Email] ON [INSTRUCTORS] ([Email]);
+
+CREATE UNIQUE INDEX [IX_INSTRUCTORS_UserID] ON [INSTRUCTORS] ([UserID]) WHERE [UserID] IS NOT NULL;
+
+CREATE INDEX [IX_ORDER_DETAILS_CourseID] ON [ORDER_DETAILS] ([CourseID]);
+
+CREATE INDEX [IX_ORDER_DETAILS_OrderID] ON [ORDER_DETAILS] ([OrderID]);
+
+CREATE INDEX [IX_ORDERS_StudentID] ON [ORDERS] ([StudentID]);
+
+CREATE INDEX [IX_PAYMENTS_OrderID] ON [PAYMENTS] ([OrderID]);
+
+CREATE INDEX [IX_STUDENT_COURSES_CourseID] ON [STUDENT_COURSES] ([CourseID]);
+
+CREATE INDEX [IX_STUDENT_COURSES_StudentID] ON [STUDENT_COURSES] ([StudentID]);
+
+CREATE INDEX [IX_STUDENTS_ProgramID] ON [STUDENTS] ([ProgramID]);
+
+CREATE INDEX [IX_STUDENTS_UserID] ON [STUDENTS] ([UserID]);
+
+CREATE UNIQUE INDEX [IX_USERS_Email] ON [USERS] ([Email]);
+
+CREATE INDEX [IX_USERS_RoleID] ON [USERS] ([RoleID]);
+
+CREATE UNIQUE INDEX [IX_USERS_Username] ON [USERS] ([Username]);
+
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20260812205522_AddInstructorClassEnrollment', N'10.0.10');
+
+COMMIT;
+GO
+

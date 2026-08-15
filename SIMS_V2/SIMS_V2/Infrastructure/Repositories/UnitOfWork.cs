@@ -14,9 +14,12 @@ public class UnitOfWork(SimsDbContext dbContext) : IUnitOfWork
     public IOrderRepository Orders { get; } = new OrderRepository(dbContext);
     public IGenericRepository<Role> Roles { get; } = new GenericRepository<Role>(dbContext);
     public IGenericRepository<AcademicProgram> AcademicPrograms { get; } = new GenericRepository<AcademicProgram>(dbContext);
-    public IGenericRepository<StudentCourse> StudentCourses { get; } = new GenericRepository<StudentCourse>(dbContext);
+    public IStudentCourseRepository StudentCourses { get; } = new StudentCourseRepository(dbContext);
     public IGenericRepository<OrderDetail> OrderDetails { get; } = new GenericRepository<OrderDetail>(dbContext);
     public IGenericRepository<Payment> Payments { get; } = new GenericRepository<Payment>(dbContext);
+    public IInstructorRepository Instructors { get; } = new InstructorRepository(dbContext);
+    public IClassRepository Classes { get; } = new ClassRepository(dbContext);
+    public IEnrollmentRepository Enrollments { get; } = new EnrollmentRepository(dbContext);
 
     public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

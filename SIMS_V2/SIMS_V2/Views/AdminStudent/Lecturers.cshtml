@@ -1,0 +1,40 @@
+@model IReadOnlyList<SIMS_V2.Domain.Entities.User>
+@{
+    ViewData["Title"] = "Lecturers";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Lecturer Accounts</h3>
+    <a asp-action="CreateLecturer" class="btn btn-primary">Add Lecturer</a>
+</div>
+
+<table class="table table-hover table-bordered">
+    <thead>
+        <tr>
+            <th>User ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var lecturer in Model)
+    {
+        <tr>
+            <td>@lecturer.UserId</td>
+            <td>@lecturer.Username</td>
+            <td>@lecturer.Email</td>
+            <td>@(lecturer.IsActive ? "Active" : "Inactive")</td>
+            <td class="d-flex gap-2">
+                <a asp-action="EditLecturer" asp-route-id="@lecturer.UserId" class="btn btn-warning btn-sm">Edit</a>
+                <form asp-action="DeleteLecturer" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@lecturer.UserId" />
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

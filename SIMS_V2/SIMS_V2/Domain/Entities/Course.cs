@@ -27,4 +27,5 @@ public class Course
     public AcademicProgram? Program { get; set; }
     public ICollection<StudentCourse> StudentCourses { get; set; } = new List<StudentCourse>();
     public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
+    public ICollection<CourseClass> Classes { get; set; } = new List<CourseClass>();
 }

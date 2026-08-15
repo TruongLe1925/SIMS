@@ -48,6 +48,8 @@ builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<ICsvBatchProcessor, CsvBatchProcessor>();
 builder.Services.AddScoped<ICsvImportService, CsvImportService>();
+builder.Services.AddScoped<ILecturerService, LecturerService>();
+builder.Services.AddScoped<IStudentService, StudentService>();
 
 builder.Services.AddScoped<IPaymentStrategy, BankPaymentStrategy>();
 builder.Services.AddScoped<IPaymentStrategy, CardPaymentStrategy>();

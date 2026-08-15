@@ -10,9 +10,12 @@ public interface IUnitOfWork
     IOrderRepository Orders { get; }
     IGenericRepository<Role> Roles { get; }
     IGenericRepository<AcademicProgram> AcademicPrograms { get; }
-    IGenericRepository<StudentCourse> StudentCourses { get; }
+    IStudentCourseRepository StudentCourses { get; }
     IGenericRepository<OrderDetail> OrderDetails { get; }
     IGenericRepository<Payment> Payments { get; }
+    IInstructorRepository Instructors { get; }
+    IClassRepository Classes { get; }
+    IEnrollmentRepository Enrollments { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

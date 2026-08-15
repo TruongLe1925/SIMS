@@ -3,6 +3,9 @@
     var isAdmin = User.Claims
         .Where(c => c.Type == ClaimTypes.Role)
         .Any(c => string.Equals(c.Value?.Trim(), "Admin", StringComparison.OrdinalIgnoreCase));
+    var isLecturer = User.Claims
+        .Where(c => c.Type == ClaimTypes.Role)
+        .Any(c => string.Equals(c.Value?.Trim(), "Lecturer", StringComparison.OrdinalIgnoreCase));
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -28,15 +31,24 @@
                     <ul class="navbar-nav flex-grow-1">
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Course" asp-action="Available">Courses</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="CartAndOrder" asp-action="ViewCart">Cart</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Course" asp-action="MyCourses">My Courses</a>
-                            </li>
+                            @if (!isAdmin && !isLecturer)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Student" asp-action="Index">Dashboard</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Student" asp-action="RegisterCourse">Register Course</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Student" asp-action="EnrollClass">Enroll Class</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Student" asp-action="Grades">My Grades</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Student" asp-action="Profile">Profile</a>
+                                </li>
+                            }
 
                             @if (isAdmin)
                             {
@@ -47,10 +59,29 @@
                                     <a class="nav-link text-dark" asp-controller="AdminStudent" asp-action="Students">Students</a>
                                 </li>
                                 <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="AdminStudent" asp-action="Lecturers">Lecturers</a>
+                                </li>
+                                <li class="nav-item">
                                     <a class="nav-link text-dark" asp-controller="Course" asp-action="Manage">Course Admin</a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link text-dark" asp-controller="CsvImport" asp-action="Index">CSV Import</a>
+                                </li>
+                            }
+
+                            @if (isLecturer)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Lecturer" asp-action="Index">Dashboard</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Lecturer" asp-action="MyStudents">My Students</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Lecturer" asp-action="MyClasses">My Classes</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Course" asp-action="Manage">Manage Courses</a>
                                 </li>
                             }
                         }

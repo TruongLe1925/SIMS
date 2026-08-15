@@ -1,0 +1,51 @@
+@model SIMS_V2.Domain.Entities.CourseClass
+@{
+    ViewData["Title"] = "Create Class";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Create Class</h3>
+    <a asp-action="MyClasses" class="btn btn-outline-secondary">Back to Classes</a>
+</div>
+
+<form asp-action="CreateClass" method="post" class="row g-3">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="col-md-6">
+        <label asp-for="ClassCode" class="form-label"></label>
+        <input asp-for="ClassCode" class="form-control" />
+        <span asp-validation-for="ClassCode" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="Semester" class="form-label"></label>
+        <select asp-for="Semester" asp-items="ViewBag.SemesterOptions" class="form-select">
+            <option value="">-- Select Semester --</option>
+        </select>
+        <span asp-validation-for="Semester" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="CourseId" class="form-label">Course</label>
+        <select asp-for="CourseId" asp-items="ViewBag.CourseOptions" class="form-select">
+            <option value="">-- Select Course --</option>
+        </select>
+        <span asp-validation-for="CourseId" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="MaxCapacity" class="form-label"></label>
+        <input asp-for="MaxCapacity" class="form-control" type="number" />
+        <span asp-validation-for="MaxCapacity" class="text-danger"></span>
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-success">Create Class</button>
+        <a asp-action="MyClasses" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

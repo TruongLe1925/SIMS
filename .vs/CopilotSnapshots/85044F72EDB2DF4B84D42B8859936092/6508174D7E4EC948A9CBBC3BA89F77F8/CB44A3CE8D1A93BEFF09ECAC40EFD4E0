@@ -1,7 +1,0 @@
-﻿namespace SIMS_V2.Application.DTOs.Order;
-
-public class CheckoutRequestDto
-{
-    public int StudentId { get; set; }
-    public List<int> CourseIds { get; set; } = new();
-}

@@ -26,7 +26,9 @@ public class AuthService(
         var dbRoleName = user.Role?.RoleName?.Trim();
         var roleName = string.Equals(dbRoleName, "Admin", StringComparison.OrdinalIgnoreCase)
             ? "Admin"
-            : "User";
+            : string.Equals(dbRoleName, "Lecturer", StringComparison.OrdinalIgnoreCase)
+                ? "Lecturer"
+                : "User";
 
         return new AuthResponseDto
         {

@@ -9,7 +9,7 @@ using SIMS_V2.Domain.Entities;
 
 namespace SIMS_V2.Controllers;
 
-[Authorize]
+[Authorize(Roles = "User,Student")]
 public class CartAndOrderController(IUnitOfWork unitOfWork, IOrderService orderService) : Controller
 {
     private const string CartSessionKey = "SIMS_CART";

@@ -1,0 +1,53 @@
+@model IReadOnlyList<SIMS_V2.Domain.Entities.CourseClass>
+@{
+    ViewData["Title"] = "My Classes";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>My Classes</h3>
+    <div>
+        <a asp-action="CreateClass" class="btn btn-primary">Create Class</a>
+        <a asp-action="Index" class="btn btn-outline-secondary ms-2">Back to Dashboard</a>
+    </div>
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Class Code</th>
+            <th>Course</th>
+            <th>Semester</th>
+            <th>Max Capacity</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @if (Model != null && Model.Count > 0)
+    {
+        @foreach (var cls in Model)
+        {
+            <tr>
+                <td>@cls.ClassCode</td>
+                <td>@cls.Course?.CourseName ?? "N/A"</td>
+                <td>@cls.Semester</td>
+                <td>@cls.MaxCapacity</td>
+                <td class="d-flex gap-2">
+                    <a asp-action="ClassStudents" asp-route-classId="@cls.ClassId" class="btn btn-info btn-sm">View Students</a>
+                    <a asp-action="EditClass" asp-route-id="@cls.ClassId" class="btn btn-warning btn-sm">Edit</a>
+                    <form asp-action="DeleteClass" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@cls.ClassId" />
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this class?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr>
+            <td colspan="5" class="text-center">No classes found. Create your first class!</td>
+        </tr>
+    }
+    </tbody>
+</table>

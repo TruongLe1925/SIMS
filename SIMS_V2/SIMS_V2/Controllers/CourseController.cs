@@ -11,6 +11,7 @@ namespace SIMS_V2.Controllers;
 [Authorize]
 public class CourseController(IUnitOfWork unitOfWork) : Controller
 {
+    [Authorize(Roles = "User,Student")]
     [HttpGet]
     public async Task<IActionResult> Available(CancellationToken cancellationToken)
     {
@@ -32,6 +33,7 @@ public class CourseController(IUnitOfWork unitOfWork) : Controller
         return View(courses);
     }
 
+    [Authorize(Roles = "User,Student")]
     [HttpGet]
     public async Task<IActionResult> MyCourses(CancellationToken cancellationToken)
     {
@@ -82,7 +84,7 @@ public class CourseController(IUnitOfWork unitOfWork) : Controller
         return View(model);
     }
 
-    [Authorize(Roles = "Admin,ADMIN")]
+    [Authorize(Roles = "Admin,ADMIN,Lecturer")]
     [HttpGet]
     public async Task<IActionResult> Manage(CancellationToken cancellationToken)
     {
@@ -90,7 +92,7 @@ public class CourseController(IUnitOfWork unitOfWork) : Controller
         return View(courses);
     }
 
-    [Authorize(Roles = "Admin,ADMIN")]
+    [Authorize(Roles = "Admin,ADMIN,Lecturer")]
     [HttpGet]
     public async Task<IActionResult> Create(CancellationToken cancellationToken)
     {
@@ -98,7 +100,7 @@ public class CourseController(IUnitOfWork unitOfWork) : Controller
         return View(new Course());
     }
 
-    [Authorize(Roles = "Admin,ADMIN")]
+    [Authorize(Roles = "Admin,ADMIN,Lecturer")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Course course, CancellationToken cancellationToken)
@@ -114,7 +116,7 @@ public class CourseController(IUnitOfWork unitOfWork) : Controller
         return RedirectToAction(nameof(Manage));
     }
 
-    [Authorize(Roles = "Admin,ADMIN")]
+    [Authorize(Roles = "Admin,ADMIN,Lecturer")]
     [HttpGet]
     public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
     {
@@ -128,7 +130,7 @@ public class CourseController(IUnitOfWork unitOfWork) : Controller
         return View(course);
     }
 
-    [Authorize(Roles = "Admin,ADMIN")]
+    [Authorize(Roles = "Admin,ADMIN,Lecturer")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(Course course, CancellationToken cancellationToken)
@@ -144,7 +146,7 @@ public class CourseController(IUnitOfWork unitOfWork) : Controller
         return RedirectToAction(nameof(Manage));
     }
 
-    [Authorize(Roles = "Admin,ADMIN")]
+    [Authorize(Roles = "Admin,ADMIN,Lecturer")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)

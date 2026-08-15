@@ -1,0 +1,48 @@
+@model IReadOnlyList<SIMS_V2.Domain.Entities.Enrollment>
+@{
+    ViewData["Title"] = "My Enrollments";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>My Enrollments</h3>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to Dashboard</a>
+</div>
+
+@if (Model != null && Model.Count > 0)
+{
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>Class Code</th>
+                <th>Course</th>
+                <th>Semester</th>
+                <th>Enrollment Date</th>
+                <th>Grade</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var enrollment in Model)
+        {
+            <tr>
+                <td>@enrollment.Class?.ClassCode</td>
+                <td>@enrollment.Class?.Course?.CourseName</td>
+                <td>@enrollment.Class?.Semester</td>
+                <td>@enrollment.EnrollmentDate.ToString("yyyy-MM-dd")</td>
+                <td>@(enrollment.Grade?.ToString("F2") ?? "Not graded")</td>
+                <td>
+                    <span class="badge @(enrollment.Status == "Passed" ? "bg-success" : enrollment.Status == "Failed" ? "bg-danger" : "bg-secondary")">
+                        @enrollment.Status
+                    </span>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">
+        You are not enrolled in any classes yet. <a asp-action="EnrollClass">Enroll in a class</a> to get started.
+    </div>
+}

@@ -11,6 +11,9 @@ public class SimsDbContext(DbContextOptions<SimsDbContext> options) : DbContext(
     public DbSet<Student> Students => Set<Student>();
     public DbSet<Course> Courses => Set<Course>();
     public DbSet<StudentCourse> StudentCourses => Set<StudentCourse>();
+    public DbSet<Instructor> Instructors => Set<Instructor>();
+    public DbSet<CourseClass> Classes => Set<CourseClass>();
+    public DbSet<Enrollment> Enrollments => Set<Enrollment>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderDetail> OrderDetails => Set<OrderDetail>();
     public DbSet<Payment> Payments => Set<Payment>();
@@ -27,7 +30,8 @@ public class SimsDbContext(DbContextOptions<SimsDbContext> options) : DbContext(
 
             entity.HasData(
                 new Role { RoleId = 1, RoleName = "Admin" },
-                new Role { RoleId = 2, RoleName = "User" });
+                new Role { RoleId = 2, RoleName = "User" },
+                new Role { RoleId = 3, RoleName = "Lecturer" });
         });
 
         modelBuilder.Entity<User>(entity =>
@@ -151,6 +155,65 @@ public class SimsDbContext(DbContextOptions<SimsDbContext> options) : DbContext(
             entity.HasOne(x => x.Order)
                 .WithMany(x => x.Payments)
                 .HasForeignKey(x => x.OrderId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<Instructor>(entity =>
+        {
+            entity.ToTable("INSTRUCTORS");
+            entity.HasKey(x => x.InstructorId);
+            entity.Property(x => x.FirstName).HasMaxLength(50).IsRequired();
+            entity.Property(x => x.LastName).HasMaxLength(50).IsRequired();
+            entity.Property(x => x.Email).HasMaxLength(100).IsRequired();
+            entity.Property(x => x.Department).HasMaxLength(100);
+
+            entity.HasIndex(x => x.Email).IsUnique();
+            entity.HasIndex(x => x.UserId).IsUnique();
+
+            entity.HasOne(x => x.User)
+                .WithMany()
+                .HasForeignKey(x => x.UserId)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        modelBuilder.Entity<CourseClass>(entity =>
+        {
+            entity.ToTable("CLASSES");
+            entity.HasKey(x => x.ClassId);
+            entity.Property(x => x.ClassCode).HasMaxLength(20).IsRequired();
+            entity.Property(x => x.Semester).HasMaxLength(20).IsRequired();
+            entity.Property(x => x.MaxCapacity).HasDefaultValue(40);
+
+            entity.HasIndex(x => x.ClassCode).IsUnique();
+
+            entity.HasOne(x => x.Course)
+                .WithMany(x => x.Classes)
+                .HasForeignKey(x => x.CourseId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(x => x.Instructor)
+                .WithMany(x => x.Classes)
+                .HasForeignKey(x => x.InstructorId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<Enrollment>(entity =>
+        {
+            entity.ToTable("ENROLLMENTS");
+            entity.HasKey(x => x.EnrollmentId);
+            entity.Property(x => x.EnrollmentDate).HasColumnType("datetime").HasDefaultValueSql("GETDATE()");
+            entity.Property(x => x.Status).HasMaxLength(20).HasDefaultValue("Enrolled");
+
+            entity.HasIndex(x => new { x.StudentId, x.ClassId }).IsUnique();
+
+            entity.HasOne(x => x.Student)
+                .WithMany(x => x.Enrollments)
+                .HasForeignKey(x => x.StudentId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(x => x.Class)
+                .WithMany(x => x.Enrollments)
+                .HasForeignKey(x => x.ClassId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
     }
