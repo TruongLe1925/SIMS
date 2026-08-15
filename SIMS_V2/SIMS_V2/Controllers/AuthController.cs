@@ -89,7 +89,7 @@ public class AuthController(IAuthService authService, IUnitOfWork unitOfWork) : 
             return RedirectToAction("Manage", "Course");
         }
 
-        return RedirectToAction("Available", "Course");
+        return RedirectToAction("Index", "Student");
     }
 
     [Authorize]

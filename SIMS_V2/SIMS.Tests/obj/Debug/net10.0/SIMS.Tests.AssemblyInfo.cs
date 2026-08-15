@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SIMS.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0656e7e22154c3d1ad147dcca29a7242dc3db405")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+679f47022d3d310ef13001dfd989ce7b4c5db57e")]
 [assembly: System.Reflection.AssemblyProductAttribute("SIMS.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SIMS.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -25,6 +25,8 @@ namespace SIMS_V2.Controllers
                 {
                     return RedirectToAction("Manage", "Course");
                 }
+
+                return RedirectToAction("Index", "Student");
             }
 
             return View();

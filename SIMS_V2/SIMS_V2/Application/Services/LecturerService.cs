@@ -86,6 +86,20 @@ public class LecturerService : ILecturerService
         enrollment.Grade = grade;
         enrollment.Status = grade >= 5.0 ? "Passed" : "Failed";
         _uow.Enrollments.Update(enrollment);
+
+        // Also update the corresponding StudentCourse record
+        var cls = await _uow.Classes.GetByIdAsync(enrollment.ClassId, cancellationToken);
+        if (cls is not null)
+        {
+            var studentCourse = await _uow.StudentCourses.GetByStudentCourseAsync(enrollment.StudentId, cls.CourseId, cancellationToken);
+            if (studentCourse is not null)
+            {
+                studentCourse.Grade = grade;
+                studentCourse.Status = grade >= 5.0 ? "Passed" : "Failed";
+                _uow.StudentCourses.Update(studentCourse);
+            }
+        }
+
         await _uow.SaveChangesAsync(cancellationToken);
     }
 }
