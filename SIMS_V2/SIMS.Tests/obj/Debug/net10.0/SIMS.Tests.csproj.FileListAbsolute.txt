@@ -183,3 +183,4 @@ D:\SIMSProject\SIMS_V2\SIMS.Tests\obj\Debug\net10.0\refint\SIMS.Tests.dll
 D:\SIMSProject\SIMS_V2\SIMS.Tests\obj\Debug\net10.0\SIMS.Tests.pdb
 D:\SIMSProject\SIMS_V2\SIMS.Tests\obj\Debug\net10.0\SIMS.Tests.genruntimeconfig.cache
 D:\SIMSProject\SIMS_V2\SIMS.Tests\obj\Debug\net10.0\ref\SIMS.Tests.dll
+D:\SIMSProject\SIMS_V2\SIMS.Tests\obj\Debug\net10.0\MvcTestingAppManifest.json

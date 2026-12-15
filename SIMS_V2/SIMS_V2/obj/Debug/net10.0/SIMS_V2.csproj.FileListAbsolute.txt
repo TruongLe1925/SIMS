@@ -225,4 +225,16 @@ D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\SIMS_V2.pdb
 D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\SIMS_V2.genruntimeconfig.cache
 D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\ref\SIMS_V2.dll
 D:\SIMSProject\SIMS_V2\SIMS_V2\bin\Debug\net10.0\BCrypt.Net-Next.dll
+D:\SIMSProject\SIMS_V2\SIMS_V2\bin\Debug\net10.0\SIMS_V2.runtimeconfig.dev.json
+D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\HotReload\browser-tools-key.public.json
+D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\HotReload\browser-tools-key.private.json
+D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\jsmodules\jsmodules.build.manifest.json
+D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\scopedcss\scopedcss.cache
+D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\compressed\xnkmkk1ya4-{0}-rjdcloqhyr-rjdcloqhyr.gz
+D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\compressed\9jj86cvipt-{0}-pbiwjb1ccb-pbiwjb1ccb.gz
+D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\compressed\4xdi3v12m9-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
+D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\compressed\0rkjgpfmdn-{0}-s4lgjzma9z-s4lgjzma9z.gz
 D:\SIMSProject\SIMS_V2\SIMS_V2\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

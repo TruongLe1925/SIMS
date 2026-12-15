@@ -3,6 +3,66 @@
   "WorkspaceRootPath": "D:\\SIMSProject\\SIMS_V2\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{41CAC7DC-286E-971B-02A2-99140DECA6DD}|SIMS.Tests\\SIMS.Tests.csproj|d:\\simsproject\\sims_v2\\sims.tests\\e2e\\authe2etests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41CAC7DC-286E-971B-02A2-99140DECA6DD}|SIMS.Tests\\SIMS.Tests.csproj|solutionrelative:sims.tests\\e2e\\authe2etests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\application\\services\\studentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\services\\studentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\application\\services\\lecturerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\services\\lecturerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\application\\services\\orderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\services\\orderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\application\\services\\csvbatchprocessor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\services\\csvbatchprocessor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\application\\interfaces\\services\\icsvbatchprocessor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\interfaces\\services\\icsvbatchprocessor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\application\\services\\paymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\services\\paymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\application\\interfaces\\services\\ipaymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\interfaces\\services\\ipaymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\application\\interfaces\\services\\icsvimportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\interfaces\\services\\icsvimportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\application\\interfaces\\payments\\ipaymentstrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\interfaces\\payments\\ipaymentstrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\application\\interfaces\\payments\\ipaymentstrategyfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\interfaces\\payments\\ipaymentstrategyfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\controllers\\lecturercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\controllers\\lecturercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\controllers\\studentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\controllers\\studentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{41CAC7DC-286E-971B-02A2-99140DECA6DD}|SIMS.Tests\\SIMS.Tests.csproj|d:\\simsproject\\sims_v2\\sims.tests\\controllers\\adminstudentcontrollertests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{41CAC7DC-286E-971B-02A2-99140DECA6DD}|SIMS.Tests\\SIMS.Tests.csproj|solutionrelative:sims.tests\\controllers\\adminstudentcontrollertests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\infrastructure\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\infrastructure\\repositories\\genericrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -63,22 +123,6 @@
       "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\services\\adminservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\application\\services\\paymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\services\\paymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\application\\interfaces\\payments\\ipaymentstrategyfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\interfaces\\payments\\ipaymentstrategyfactory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\application\\interfaces\\payments\\ipaymentstrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\interfaces\\payments\\ipaymentstrategy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\application\\services\\csvbatchprocessor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\application\\services\\csvbatchprocessor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|d:\\simsproject\\sims_v2\\sims_v2\\infrastructure\\repositories\\orderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{D351DC2D-0888-6FB0-63B2-F11D10500C09}|SIMS_V2\\SIMS_V2.csproj|solutionrelative:sims_v2\\infrastructure\\repositories\\orderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -102,7 +146,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 19,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -110,7 +154,86 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 0,
+              "Title": "AuthE2ETests.cs",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS.Tests\\E2E\\AuthE2ETests.cs",
+              "RelativeDocumentMoniker": "SIMS.Tests\\E2E\\AuthE2ETests.cs",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS.Tests\\E2E\\AuthE2ETests.cs",
+              "RelativeToolTip": "SIMS.Tests\\E2E\\AuthE2ETests.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-25T09:14:27.328Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "OrderService.cs",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Services\\OrderService.cs",
+              "RelativeDocumentMoniker": "SIMS_V2\\Application\\Services\\OrderService.cs",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Services\\OrderService.cs",
+              "RelativeToolTip": "SIMS_V2\\Application\\Services\\OrderService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-25T08:43:00.748Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ICsvBatchProcessor.cs",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Interfaces\\Services\\ICsvBatchProcessor.cs",
+              "RelativeDocumentMoniker": "SIMS_V2\\Application\\Interfaces\\Services\\ICsvBatchProcessor.cs",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Interfaces\\Services\\ICsvBatchProcessor.cs",
+              "RelativeToolTip": "SIMS_V2\\Application\\Interfaces\\Services\\ICsvBatchProcessor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-25T08:37:27.689Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "StudentService.cs",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Services\\StudentService.cs",
+              "RelativeDocumentMoniker": "SIMS_V2\\Application\\Services\\StudentService.cs",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Services\\StudentService.cs",
+              "RelativeToolTip": "SIMS_V2\\Application\\Services\\StudentService.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAxwAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-25T08:33:19.977Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "IPaymentService.cs",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Interfaces\\Services\\IPaymentService.cs",
+              "RelativeDocumentMoniker": "SIMS_V2\\Application\\Interfaces\\Services\\IPaymentService.cs",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Interfaces\\Services\\IPaymentService.cs",
+              "RelativeToolTip": "SIMS_V2\\Application\\Interfaces\\Services\\IPaymentService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-19T07:37:36.919Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "AdminStudentControllerTests.cs",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS.Tests\\Controllers\\AdminStudentControllerTests.cs",
+              "RelativeDocumentMoniker": "SIMS.Tests\\Controllers\\AdminStudentControllerTests.cs",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS.Tests\\Controllers\\AdminStudentControllerTests.cs",
+              "RelativeToolTip": "SIMS.Tests\\Controllers\\AdminStudentControllerTests.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAcwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-18T01:30:12.014Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Payment\\Index.cshtml",
               "RelativeDocumentMoniker": "SIMS_V2\\Views\\Payment\\Index.cshtml",
@@ -118,143 +241,77 @@
               "RelativeToolTip": "SIMS_V2\\Views\\Payment\\Index.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-12T15:31:23.539Z"
+              "WhenOpened": "2026-08-12T15:31:23.539Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "_ViewStart.cshtml",
-              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\_ViewStart.cshtml",
-              "RelativeDocumentMoniker": "SIMS_V2\\Views\\_ViewStart.cshtml",
-              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\_ViewStart.cshtml",
-              "RelativeToolTip": "SIMS_V2\\Views\\_ViewStart.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-12T15:31:44.67Z"
+              "DocumentIndex": 2,
+              "Title": "LecturerService.cs",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Services\\LecturerService.cs",
+              "RelativeDocumentMoniker": "SIMS_V2\\Application\\Services\\LecturerService.cs",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Services\\LecturerService.cs",
+              "RelativeToolTip": "SIMS_V2\\Application\\Services\\LecturerService.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAwwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-18T01:30:26.287Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Students.cshtml",
-              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\AdminStudent\\Students.cshtml",
-              "RelativeDocumentMoniker": "SIMS_V2\\Views\\AdminStudent\\Students.cshtml",
-              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\AdminStudent\\Students.cshtml",
-              "RelativeToolTip": "SIMS_V2\\Views\\AdminStudent\\Students.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-12T15:31:38.31Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "StudentDetails.cshtml",
-              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\AdminStudent\\StudentDetails.cshtml",
-              "RelativeDocumentMoniker": "SIMS_V2\\Views\\AdminStudent\\StudentDetails.cshtml",
-              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\AdminStudent\\StudentDetails.cshtml",
-              "RelativeToolTip": "SIMS_V2\\Views\\AdminStudent\\StudentDetails.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-12T15:31:31.668Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Privacy.cshtml",
-              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Home\\Privacy.cshtml",
-              "RelativeDocumentMoniker": "SIMS_V2\\Views\\Home\\Privacy.cshtml",
-              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Home\\Privacy.cshtml",
-              "RelativeToolTip": "SIMS_V2\\Views\\Home\\Privacy.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-12T15:31:22.337Z"
+              "DocumentIndex": 11,
+              "Title": "LecturerController.cs",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Controllers\\LecturerController.cs",
+              "RelativeDocumentMoniker": "SIMS_V2\\Controllers\\LecturerController.cs",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Controllers\\LecturerController.cs",
+              "RelativeToolTip": "SIMS_V2\\Controllers\\LecturerController.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-18T01:30:47.436Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "SIMS_V2\\Views\\Home\\Index.cshtml",
-              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "SIMS_V2\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-12T15:31:20.53Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\CsvImport\\Index.cshtml",
-              "RelativeDocumentMoniker": "SIMS_V2\\Views\\CsvImport\\Index.cshtml",
-              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\CsvImport\\Index.cshtml",
-              "RelativeToolTip": "SIMS_V2\\Views\\CsvImport\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-12T15:31:19.184Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "MyCourses.cshtml",
-              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Course\\MyCourses.cshtml",
-              "RelativeDocumentMoniker": "SIMS_V2\\Views\\Course\\MyCourses.cshtml",
-              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Course\\MyCourses.cshtml",
-              "RelativeToolTip": "SIMS_V2\\Views\\Course\\MyCourses.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-12T15:31:17.768Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "EditStudent.cshtml",
-              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\AdminStudent\\EditStudent.cshtml",
-              "RelativeDocumentMoniker": "SIMS_V2\\Views\\AdminStudent\\EditStudent.cshtml",
-              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\AdminStudent\\EditStudent.cshtml",
-              "RelativeToolTip": "SIMS_V2\\Views\\AdminStudent\\EditStudent.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-12T15:30:45.957Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "AdminStudentController.cs",
-              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Controllers\\AdminStudentController.cs",
-              "RelativeDocumentMoniker": "SIMS_V2\\Controllers\\AdminStudentController.cs",
-              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Controllers\\AdminStudentController.cs",
-              "RelativeToolTip": "SIMS_V2\\Controllers\\AdminStudentController.cs",
-              "ViewState": "AgIAAGYBAAAAAAAAAAAcwNwAAAAAAAAAAAAAAA==",
+              "Title": "CsvBatchProcessor.cs",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Services\\CsvBatchProcessor.cs",
+              "RelativeDocumentMoniker": "SIMS_V2\\Application\\Services\\CsvBatchProcessor.cs",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Services\\CsvBatchProcessor.cs",
+              "RelativeToolTip": "SIMS_V2\\Application\\Services\\CsvBatchProcessor.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-12T15:30:08.448Z"
+              "WhenOpened": "2026-08-12T06:50:43.903Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 8,
+              "Title": "ICsvImportService.cs",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Interfaces\\Services\\ICsvImportService.cs",
+              "RelativeDocumentMoniker": "SIMS_V2\\Application\\Interfaces\\Services\\ICsvImportService.cs",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Interfaces\\Services\\ICsvImportService.cs",
+              "RelativeToolTip": "SIMS_V2\\Application\\Interfaces\\Services\\ICsvImportService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-19T07:37:38.465Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
               "Title": "PaymentService.cs",
               "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Services\\PaymentService.cs",
               "RelativeDocumentMoniker": "SIMS_V2\\Application\\Services\\PaymentService.cs",
               "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Services\\PaymentService.cs",
               "RelativeToolTip": "SIMS_V2\\Application\\Services\\PaymentService.cs",
-              "ViewState": "AgIAAFsAAAAAAAAAAAAAAEAAAAAVAAAAAAAAAA==",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAuwEAAAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-12T06:51:12.499Z"
+              "WhenOpened": "2026-08-12T06:51:12.499Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "IPaymentStrategyFactory.cs",
-              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Interfaces\\Payments\\IPaymentStrategyFactory.cs",
-              "RelativeDocumentMoniker": "SIMS_V2\\Application\\Interfaces\\Payments\\IPaymentStrategyFactory.cs",
-              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Interfaces\\Payments\\IPaymentStrategyFactory.cs",
-              "RelativeToolTip": "SIMS_V2\\Application\\Interfaces\\Payments\\IPaymentStrategyFactory.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-12T06:51:05.117Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 9,
               "Title": "IPaymentStrategy.cs",
               "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Interfaces\\Payments\\IPaymentStrategy.cs",
               "RelativeDocumentMoniker": "SIMS_V2\\Application\\Interfaces\\Payments\\IPaymentStrategy.cs",
@@ -262,23 +319,168 @@
               "RelativeToolTip": "SIMS_V2\\Application\\Interfaces\\Payments\\IPaymentStrategy.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-12T06:51:03.327Z"
+              "WhenOpened": "2026-08-12T06:51:03.327Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IPaymentStrategyFactory.cs",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Interfaces\\Payments\\IPaymentStrategyFactory.cs",
+              "RelativeDocumentMoniker": "SIMS_V2\\Application\\Interfaces\\Payments\\IPaymentStrategyFactory.cs",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Interfaces\\Payments\\IPaymentStrategyFactory.cs",
+              "RelativeToolTip": "SIMS_V2\\Application\\Interfaces\\Payments\\IPaymentStrategyFactory.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-12T06:51:05.117Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "SIMS_V2\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "SIMS_V2\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-18T01:30:38.915Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "StudentController.cs",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Controllers\\StudentController.cs",
+              "RelativeDocumentMoniker": "SIMS_V2\\Controllers\\StudentController.cs",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Controllers\\StudentController.cs",
+              "RelativeToolTip": "SIMS_V2\\Controllers\\StudentController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-18T01:30:45.476Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "SIMS_V2\\Views\\_ViewStart.cshtml",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "SIMS_V2\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-12T15:31:44.67Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Students.cshtml",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\AdminStudent\\Students.cshtml",
+              "RelativeDocumentMoniker": "SIMS_V2\\Views\\AdminStudent\\Students.cshtml",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\AdminStudent\\Students.cshtml",
+              "RelativeToolTip": "SIMS_V2\\Views\\AdminStudent\\Students.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-12T15:31:38.31Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "StudentDetails.cshtml",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\AdminStudent\\StudentDetails.cshtml",
+              "RelativeDocumentMoniker": "SIMS_V2\\Views\\AdminStudent\\StudentDetails.cshtml",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\AdminStudent\\StudentDetails.cshtml",
+              "RelativeToolTip": "SIMS_V2\\Views\\AdminStudent\\StudentDetails.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-12T15:31:31.668Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "SIMS_V2\\Views\\Home\\Privacy.cshtml",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "SIMS_V2\\Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-12T15:31:22.337Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "SIMS_V2\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "SIMS_V2\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-12T15:31:20.53Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 18,
-              "Title": "CsvBatchProcessor.cs",
-              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Services\\CsvBatchProcessor.cs",
-              "RelativeDocumentMoniker": "SIMS_V2\\Application\\Services\\CsvBatchProcessor.cs",
-              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Services\\CsvBatchProcessor.cs",
-              "RelativeToolTip": "SIMS_V2\\Application\\Services\\CsvBatchProcessor.cs",
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\CsvImport\\Index.cshtml",
+              "RelativeDocumentMoniker": "SIMS_V2\\Views\\CsvImport\\Index.cshtml",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\CsvImport\\Index.cshtml",
+              "RelativeToolTip": "SIMS_V2\\Views\\CsvImport\\Index.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-12T06:50:43.903Z"
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-12T15:31:19.184Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 25,
+              "Title": "MyCourses.cshtml",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Course\\MyCourses.cshtml",
+              "RelativeDocumentMoniker": "SIMS_V2\\Views\\Course\\MyCourses.cshtml",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Course\\MyCourses.cshtml",
+              "RelativeToolTip": "SIMS_V2\\Views\\Course\\MyCourses.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-12T15:31:17.768Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "EditStudent.cshtml",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\AdminStudent\\EditStudent.cshtml",
+              "RelativeDocumentMoniker": "SIMS_V2\\Views\\AdminStudent\\EditStudent.cshtml",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\AdminStudent\\EditStudent.cshtml",
+              "RelativeToolTip": "SIMS_V2\\Views\\AdminStudent\\EditStudent.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-12T15:30:45.957Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "AdminStudentController.cs",
+              "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Controllers\\AdminStudentController.cs",
+              "RelativeDocumentMoniker": "SIMS_V2\\Controllers\\AdminStudentController.cs",
+              "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Controllers\\AdminStudentController.cs",
+              "RelativeToolTip": "SIMS_V2\\Controllers\\AdminStudentController.cs",
+              "ViewState": "AgIAAGYBAAAAAAAAAAAcwNwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-12T15:30:08.448Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
               "Title": "AdminService.cs",
               "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Application\\Services\\AdminService.cs",
               "RelativeDocumentMoniker": "SIMS_V2\\Application\\Services\\AdminService.cs",
@@ -286,11 +488,12 @@
               "RelativeToolTip": "SIMS_V2\\Application\\Services\\AdminService.cs",
               "ViewState": "AgIAABAAAAAAAAAAAAAQwCAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-12T06:14:28.582Z"
+              "WhenOpened": "2026-08-12T06:14:28.582Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 26,
               "Title": "Available.cshtml",
               "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Course\\Available.cshtml",
               "RelativeDocumentMoniker": "SIMS_V2\\Views\\Course\\Available.cshtml",
@@ -298,11 +501,12 @@
               "RelativeToolTip": "SIMS_V2\\Views\\Course\\Available.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-12T06:13:13.575Z"
+              "WhenOpened": "2026-08-12T06:13:13.575Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 27,
               "Title": "Dashboard.cshtml",
               "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\AdminStudent\\Dashboard.cshtml",
               "RelativeDocumentMoniker": "SIMS_V2\\Views\\AdminStudent\\Dashboard.cshtml",
@@ -310,11 +514,12 @@
               "RelativeToolTip": "SIMS_V2\\Views\\AdminStudent\\Dashboard.cshtml",
               "ViewState": "AgIAACkAAAAAAAAAAAAswDgAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-12T06:12:21.078Z"
+              "WhenOpened": "2026-08-12T06:12:21.078Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 30,
               "Title": "OrderRepository.cs",
               "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Infrastructure\\Repositories\\OrderRepository.cs",
               "RelativeDocumentMoniker": "SIMS_V2\\Infrastructure\\Repositories\\OrderRepository.cs",
@@ -322,24 +527,25 @@
               "RelativeToolTip": "SIMS_V2\\Infrastructure\\Repositories\\OrderRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-12T06:12:13.881Z"
+              "WhenOpened": "2026-08-12T06:12:13.881Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 15,
               "Title": "GenericRepository.cs",
               "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Infrastructure\\Repositories\\GenericRepository.cs",
               "RelativeDocumentMoniker": "SIMS_V2\\Infrastructure\\Repositories\\GenericRepository.cs",
               "ToolTip": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Infrastructure\\Repositories\\GenericRepository.cs",
               "RelativeToolTip": "SIMS_V2\\Infrastructure\\Repositories\\GenericRepository.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAABIAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-08-12T06:12:11.846Z",
-              "EditorCaption": ""
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 32,
               "Title": "PaymentStrategyFactory.cs",
               "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Infrastructure\\Payments\\PaymentStrategyFactory.cs",
               "RelativeDocumentMoniker": "SIMS_V2\\Infrastructure\\Payments\\PaymentStrategyFactory.cs",
@@ -347,11 +553,12 @@
               "RelativeToolTip": "SIMS_V2\\Infrastructure\\Payments\\PaymentStrategyFactory.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-12T06:12:10.723Z"
+              "WhenOpened": "2026-08-12T06:12:10.723Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 31,
               "Title": "CourseController.cs",
               "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Controllers\\CourseController.cs",
               "RelativeDocumentMoniker": "SIMS_V2\\Controllers\\CourseController.cs",
@@ -359,11 +566,12 @@
               "RelativeToolTip": "SIMS_V2\\Controllers\\CourseController.cs",
               "ViewState": "AgIAAI0AAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-12T06:11:51.33Z"
+              "WhenOpened": "2026-08-12T06:11:51.33Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 17,
               "Title": "CsvImportController.cs",
               "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Controllers\\CsvImportController.cs",
               "RelativeDocumentMoniker": "SIMS_V2\\Controllers\\CsvImportController.cs",
@@ -371,11 +579,12 @@
               "RelativeToolTip": "SIMS_V2\\Controllers\\CsvImportController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-12T06:12:04.151Z"
+              "WhenOpened": "2026-08-12T06:12:04.151Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 33,
               "Title": "Login.cshtml",
               "DocumentMoniker": "D:\\SIMSProject\\SIMS_V2\\SIMS_V2\\Views\\Auth\\Login.cshtml",
               "RelativeDocumentMoniker": "SIMS_V2\\Views\\Auth\\Login.cshtml",
@@ -383,7 +592,8 @@
               "RelativeToolTip": "SIMS_V2\\Views\\Auth\\Login.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-08-12T06:03:32.348Z"
+              "WhenOpened": "2026-08-12T06:03:32.348Z",
+              "OwnerCaption": "%2"
             }
           ]
         }
